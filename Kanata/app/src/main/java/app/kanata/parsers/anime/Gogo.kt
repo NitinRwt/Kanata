@@ -13,10 +13,11 @@ import app.kanata.parsers.anime.extractors.GogoCDN
 import app.kanata.parsers.anime.extractors.Mp4Upload
 import app.kanata.parsers.anime.extractors.StreamSB
 
-class Gogo : AnimeParser() {
-    override val name = "Gogo"
-    override val saveName = "gogo_anime_hu"
-    override val hostUrl = "https://anitaku.bz"
+class Gogo(
+    override val hostUrl: String = "https://anitaku.bz",
+    override val name: String = "Gogoanime",
+    override val saveName: String = "gogo_anitaku_bz",
+) : AnimeParser() {
     override val malSyncBackupName = "Gogoanime"
     override val isDubAvailableSeparately = true
 

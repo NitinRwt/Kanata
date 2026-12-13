@@ -12,12 +12,12 @@
 
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/mediaInfoPrequel"
+        style="@style/Widget.Kanata.ImageTile"
         android:layout_width="0dp"
         android:layout_height="72dp"
         android:layout_margin="8dp"
         android:layout_weight="1"
         android:visibility="gone"
-        app:cardCornerRadius="16dp"
         app:layout_constrainedWidth="true"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toStartOf="@+id/mediaInfoSequel"
@@ -33,11 +33,7 @@
             tools:ignore="ContentDescription"
             tools:src="@tools:sample/backgrounds/scenic" />
 
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:alpha="0.75"
-            android:background="@color/bg_black" />
+        <View style="@style/Kanata.ImageScrim" />
 
         <LinearLayout
             android:layout_width="wrap_content"
@@ -46,25 +42,16 @@
             android:orientation="vertical">
 
             <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:fontFamily="@font/poppins_bold"
-                android:text="@string/prequel"
-                android:textAllCaps="true"
-                android:textColor="@color/bg_white"
-                android:textSize="16sp" />
+                style="@style/Kanata.ImageTileLabel"
+                android:text="@string/prequel" />
 
-            <View
-                android:layout_width="64dp"
-                android:layout_height="2dp"
-                android:layout_gravity="center"
-                android:background="?attr/colorSecondary" />
+            <View style="@style/Kanata.ImageTileUnderline" />
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/mediaInfoSequel"
+        style="@style/Widget.Kanata.ImageTile"
         android:layout_width="0dp"
         android:layout_height="72dp"
         android:layout_margin="8dp"
@@ -72,7 +59,6 @@
         android:layout_marginBottom="16dp"
         android:layout_weight="1"
         android:visibility="gone"
-        app:cardCornerRadius="16dp"
         app:layout_constrainedWidth="true"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
@@ -88,11 +74,7 @@
             tools:ignore="ContentDescription"
             tools:src="@tools:sample/backgrounds/scenic" />
 
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:alpha="0.75"
-            android:background="@color/bg_black" />
+        <View style="@style/Kanata.ImageScrim" />
 
         <LinearLayout
             android:layout_width="wrap_content"
@@ -101,20 +83,10 @@
             android:orientation="vertical">
 
             <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:fontFamily="@font/poppins_bold"
-                android:text="@string/sequel"
-                android:textAllCaps="true"
-                android:textColor="@color/bg_white"
-                android:textSize="16sp" />
+                style="@style/Kanata.ImageTileLabel"
+                android:text="@string/sequel" />
 
-            <View
-                android:layout_width="64dp"
-                android:layout_height="2dp"
-                android:layout_gravity="center"
-                android:background="?attr/colorPrimary" />
+            <View style="@style/Kanata.ImageTileUnderline" />
         </LinearLayout>
 
     </com.google.android.material.card.MaterialCardView>

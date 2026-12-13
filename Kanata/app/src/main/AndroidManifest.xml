@@ -39,6 +39,7 @@
         <activity android:name=".settings.PlayerSettingsActivity" />
         <activity android:name=".settings.SourcesActivity" />
         <activity android:name=".settings.SettingsActivity" />
+        <activity android:name=".appearance.AppearanceActivity" />
         <activity android:name=".media.SearchActivity" />
         <activity android:name=".media.StudioActivity" />
         <activity android:name=".feed.UserProfileActivity" />

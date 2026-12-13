@@ -14,6 +14,8 @@
     <color name="brand_ink_glow">#1E1D45</color>
     <color name="brand_night">#0A0A12</color>
     <color name="brand_mist">#F4F3F8</color>
+    <!-- Soft ivory: text and icons over dark atmospheres, warmer than pure white -->
+    <color name="ivory">#F3EFE6</color>
     <!-- Logo: a play button whose corner folds over like a turned page (watch + read) -->
     <color name="icon_blue">#1A8CFF</color>
     <color name="icon_indigo">#5B48FF</color>

@@ -51,6 +51,8 @@ class MangaFragment : Fragment() {
     @SuppressLint("NotifyDataSetChanged")
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        // The trending artwork fills the top and fades into the background, so this tab is lit from below only
+        view.background = app.kanata.appearance.AmbientDrawable.from(requireContext()).apply { topLight = false }
         val scope = viewLifecycleOwner.lifecycleScope
 
         var height = statusBarHeight

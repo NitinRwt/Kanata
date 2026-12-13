@@ -132,6 +132,7 @@ class SearchActivity : AppCompatActivity() {
                 mediaAdaptor.notifyItemRangeInserted(prev, it.results.size)
 
                 progressAdapter.bar?.visibility = if (it.hasNextPage) View.VISIBLE else View.GONE
+                binding.searchEmpty.visibility = if (model.searchResults.results.isEmpty()) View.VISIBLE else View.GONE
             }
         }
 
@@ -150,6 +151,26 @@ class SearchActivity : AppCompatActivity() {
         }
     }
 
+    // ─── Recent searches: the last eight queries per type, kept on the device ───
+
+    private val recentKey get() = "recent_searches_" + result.type
+
+    fun recentSearches(): List<String> = loadData<ArrayList<String>>(recentKey, this, false) ?: emptyList()
+
+    fun rememberSearch() {
+        val query = result.search?.trim()?.takeIf { it.length >= 2 } ?: return
+        val list = ArrayList(recentSearches())
+        list.removeAll { it.equals(query, ignoreCase = true) }
+        list.add(0, query)
+        saveData(recentKey, ArrayList(list.take(8)), this)
+    }
+
+    fun clearRecentSearches() = saveData(recentKey, ArrayList<String>(), this)
+
+    companion object {
+        val suggestedGenres = listOf("Action", "Adventure", "Comedy", "Drama", "Fantasy", "Mystery", "Romance", "Sci-Fi", "Slice of Life", "Sports", "Supernatural", "Thriller")
+    }
+
     private var searchTimer = Timer()
     private var loading = false
     fun search() {
@@ -157,6 +178,7 @@ class SearchActivity : AppCompatActivity() {
         model.searchResults.results.clear()
         mediaAdaptor.notifyItemRangeRemoved(0, size)
         progressAdapter.bar?.visibility = View.VISIBLE
+        binding.searchEmpty.visibility = View.GONE
 
         searchTimer.cancel()
         searchTimer.purge()
@@ -181,6 +203,8 @@ class SearchActivity : AppCompatActivity() {
 
     var state: Parcelable? = null
     override fun onPause() {
+        // Leaving with a query typed (to open a result, usually) counts as having searched for it
+        rememberSearch()
         super.onPause()
         state = binding.searchRecyclerView.layoutManager?.onSaveInstanceState()
     }

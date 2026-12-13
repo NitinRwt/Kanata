@@ -9,7 +9,7 @@ import app.kanata.parsers.anime.HentaiStream
 
 /**
  * Anime sources: the built-in ones (with any link the user changed) followed by the user's own.
- * Older parsers (AllAnime, AniWave, AnimeDao, AnimePahe, Gogo, Kaido, Marin) are kept in the code but no
+ * Older parsers (AllAnime, AniWave, AnimeDao, AnimePahe, Kaido, Marin) are kept in the code but no
  * longer listed, as their sites are gone.
  */
 object AnimeSources : WatchSources() {

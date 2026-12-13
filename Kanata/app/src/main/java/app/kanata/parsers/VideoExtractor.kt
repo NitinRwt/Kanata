@@ -143,11 +143,11 @@ data class Subtitle(
     /**
      * format of the Subtitle
      *
-     * Supports VTT, SRT & ASS
+     * Supports VTT, SRT & ASS, guessed from the file extension when not given
      * **/
-    val type:SubtitleType = SubtitleType.VTT,
+    val type:SubtitleType = SubtitleType.fromUrl(url.url),
 ) : Serializable {
-    constructor(language: String, url: String, type: SubtitleType = SubtitleType.VTT) : this(language, FileUrl(url), type)
+    constructor(language: String, url: String, type: SubtitleType = SubtitleType.fromUrl(url)) : this(language, FileUrl(url), type)
 }
 
 enum class VideoType{
@@ -155,5 +155,14 @@ enum class VideoType{
 }
 
 enum class SubtitleType{
-    VTT, ASS, SRT
+    VTT, ASS, SRT;
+
+    companion object {
+        // Parsing an srt/ass file as vtt fails silently and shows no subtitles, so the extension decides
+        fun fromUrl(url: String) = when (url.substringBefore('?').substringAfterLast('.').lowercase()) {
+            "ass", "ssa" -> ASS
+            "srt"        -> SRT
+            else         -> VTT
+        }
+    }
 }

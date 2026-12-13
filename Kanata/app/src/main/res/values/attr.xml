@@ -22,4 +22,20 @@
     <declare-styleable name="Xpandable">
         <attr name="isExpanded" format="boolean"/>
     </declare-styleable>
+
+    <!-- Atmosphere: the colours a visual atmosphere supplies (values/atmospheres.xml). Layouts and drawables
+         read these instead of fixed colours so the whole app follows the selected atmosphere -->
+    <attr name="kanataBackground" format="color" />
+    <attr name="kanataBackgroundClear" format="color" />
+    <attr name="kanataSurface" format="color" />
+    <attr name="kanataSurfaceRaised" format="color" />
+    <attr name="kanataGlowA" format="color" />
+    <attr name="kanataGlowB" format="color" />
+    <attr name="kanataGlowStyle" format="integer" />
+    <attr name="kanataGlassTint" format="color" />
+    <attr name="kanataGlassTintStatic" format="color" />
+    <attr name="kanataGlassTintSheet" format="color" />
+    <attr name="kanataHairline" format="color" />
+    <attr name="kanataAccent" format="color" />
+    <attr name="kanataOnAccent" format="color" />
 </resources>

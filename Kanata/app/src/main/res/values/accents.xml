@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated: accent choices of the Appearance Studio, applied after the atmosphere -->
+<resources>
+    <style name="ThemeOverlay.Kanata.Accent.Vermilion" parent="">
+        <item name="kanataAccent">#D63A1F</item>
+        <item name="kanataOnAccent">#FFFFFF</item>
+        <item name="colorPrimary">#D63A1F</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+    </style>
+    <style name="ThemeOverlay.Kanata.Accent.Indigo" parent="">
+        <item name="kanataAccent">#4339C9</item>
+        <item name="kanataOnAccent">#FFFFFF</item>
+        <item name="colorPrimary">#4339C9</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+    </style>
+    <style name="ThemeOverlay.Kanata.Accent.Gold" parent="">
+        <item name="kanataAccent">#9A6400</item>
+        <item name="kanataOnAccent">#FFFFFF</item>
+        <item name="colorPrimary">#9A6400</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+    </style>
+    <style name="ThemeOverlay.Kanata.Accent.Jade" parent="">
+        <item name="kanataAccent">#0B7A5C</item>
+        <item name="kanataOnAccent">#FFFFFF</item>
+        <item name="colorPrimary">#0B7A5C</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+    </style>
+    <style name="ThemeOverlay.Kanata.Accent.Rose" parent="">
+        <item name="kanataAccent">#C2255C</item>
+        <item name="kanataOnAccent">#FFFFFF</item>
+        <item name="colorPrimary">#C2255C</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+    </style>
+    <style name="ThemeOverlay.Kanata.Accent.Ivory" parent="">
+        <item name="kanataAccent">#1B1B1B</item>
+        <item name="kanataOnAccent">#FFFFFF</item>
+        <item name="colorPrimary">#1B1B1B</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+    </style>
+</resources>

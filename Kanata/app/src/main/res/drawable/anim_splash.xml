@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Kanata logo animation: the gradient disc opens, the play button pops in, then its corner folds over like a
-     turned page. Under a second, as the Android 12 splash wants. 768x768 canvas, drawn inside the 512 circle the
-     splash screen shows. Also the Settings and Home logo. -->
+<!-- Kanata splash: gradient disc pops in, the bold K lettermark lands with accent details,
+     then K-A-N-A-T-A fades in around the disc as an orbital ring and spins continuously.
+     768x768 canvas; fits the 512-circle Android 12 splash.  Also restarted by Settings. -->
 <animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:aapt="http://schemas.android.com/aapt">
     <aapt:attr name="android:drawable">
@@ -11,7 +11,72 @@
             android:viewportWidth="768"
             android:viewportHeight="768">
 
-            <!-- Everything on the 108 icon grid, scaled 5.2x around the centre -->
+            <!-- ========== Orbiting text ring ========== -->
+            <!-- Each letter is placed on a circle of radius ~310 around (384,384),
+                 starting from -90° (top), spaced 60° apart: K A N A T A.
+                 The whole ring rotates; each letter fades in with a stagger. -->
+            <group
+                android:name="orbit"
+                android:pivotX="384"
+                android:pivotY="384"
+                android:rotation="0">
+
+                <!-- K  at -90° (top) -->
+                <group android:translateX="384" android:translateY="74" android:pivotX="0" android:pivotY="0">
+                    <path android:name="letterK" android:fillColor="#FFFFFF" android:fillAlpha="0"
+                        android:pathData="M-12,8 L-12,-8 L-5,-8 L-5,-1 L3,-8 L11,-8 L1,0 L11,8 L3,8 L-5,1 L-5,8 Z" />
+                </group>
+
+                <!-- A  at -30° -->
+                <group android:translateX="652.4" android:translateY="229" android:pivotX="0" android:pivotY="0">
+                    <path android:name="letterA1" android:fillColor="#FFFFFF" android:fillAlpha="0"
+                        android:pathData="M-8,8 L0,-8 L8,8 L4,8 L2.4,4 L-2.4,4 L-4,8 Z M0,-2 L-1.6,2 L1.6,2 Z" />
+                </group>
+
+                <!-- N  at 30° -->
+                <group android:translateX="652.4" android:translateY="539" android:pivotX="0" android:pivotY="0">
+                    <path android:name="letterN" android:fillColor="#FFFFFF" android:fillAlpha="0"
+                        android:pathData="M-10,8 L-10,-8 L-5,-8 L4,4 L4,-8 L10,-8 L10,8 L5,8 L-4,-4 L-4,8 Z" />
+                </group>
+
+                <!-- A  at 90° (bottom) -->
+                <group android:translateX="384" android:translateY="694" android:pivotX="0" android:pivotY="0">
+                    <path android:name="letterA2" android:fillColor="#FFFFFF" android:fillAlpha="0"
+                        android:pathData="M-8,8 L0,-8 L8,8 L4,8 L2.4,4 L-2.4,4 L-4,8 Z M0,-2 L-1.6,2 L1.6,2 Z" />
+                </group>
+
+                <!-- T  at 150° -->
+                <group android:translateX="115.6" android:translateY="539" android:pivotX="0" android:pivotY="0">
+                    <path android:name="letterT" android:fillColor="#FFFFFF" android:fillAlpha="0"
+                        android:pathData="M-10,-8 L10,-8 L10,-3 L3,-3 L3,8 L-3,8 L-3,-3 L-10,-3 Z" />
+                </group>
+
+                <!-- A  at 210° (-150°) -->
+                <group android:translateX="115.6" android:translateY="229" android:pivotX="0" android:pivotY="0">
+                    <path android:name="letterA3" android:fillColor="#FFFFFF" android:fillAlpha="0"
+                        android:pathData="M-8,8 L0,-8 L8,8 L4,8 L2.4,4 L-2.4,4 L-4,8 Z M0,-2 L-1.6,2 L1.6,2 Z" />
+                </group>
+            </group>
+
+            <!-- ========== Glow ring behind the disc ========== -->
+            <group
+                android:name="glow"
+                android:pivotX="384"
+                android:pivotY="384"
+                android:scaleX="0"
+                android:scaleY="0">
+                <path android:pathData="M384,104a280,280 0,1 1,0 560a280,280 0,1 1,0 -560z">
+                    <aapt:attr name="android:fillColor">
+                        <gradient android:type="radial" android:centerX="384" android:centerY="384" android:gradientRadius="300">
+                            <item android:offset="0.75" android:color="#00000000" />
+                            <item android:offset="0.88" android:color="#2A5B48FF" />
+                            <item android:offset="1" android:color="#00000000" />
+                        </gradient>
+                    </aapt:attr>
+                </path>
+            </group>
+
+            <!-- ========== Central icon (108-grid, 5.2x) ========== -->
             <group
                 android:translateX="103.2"
                 android:translateY="103.2"
@@ -35,47 +100,43 @@
                     </path>
                 </group>
 
+                <!-- Bold K mark pops in -->
                 <group
                     android:name="play"
                     android:pivotX="54"
-                    android:pivotY="52"
+                    android:pivotY="54"
                     android:scaleX="0"
                     android:scaleY="0">
-                    <path
-                        android:fillColor="#FFFFFF"
-                        android:pathData="M40,28L82,52L56.8,66.4L40,57Z"
-                        android:strokeColor="#FFFFFF"
-                        android:strokeLineJoin="round"
-                        android:strokeWidth="6" />
-                    <!-- Until the corner folds, this fills it in so the play button starts out whole -->
-                    <path
-                        android:name="corner"
-                        android:fillColor="#FFFFFF"
-                        android:pathData="M40,57L56.8,66.4L40,76Z"
-                        android:strokeColor="#FFFFFF"
-                        android:strokeLineJoin="round"
-                        android:strokeWidth="6" />
+                    <!-- K vertical stroke -->
+                    <path android:fillColor="#FFFFFF"
+                        android:pathData="M32,26 L42,26 L42,82 L32,82 Z" />
+                    <!-- K upper arm -->
+                    <path android:fillColor="#FFFFFF"
+                        android:pathData="M42,48 L42,38 L70,26 L76,26 L76,33 Z" />
+                    <!-- K lower leg -->
+                    <path android:fillColor="#FFFFFF"
+                        android:pathData="M42,52 L42,62 L70,82 L78,82 L78,74 Z" />
                 </group>
 
-                <!-- The corner folds up over the page: it grows out from the fold line -->
+                <!-- Accent details fade in after the K -->
                 <group
                     android:name="fold"
-                    android:pivotX="48.4"
-                    android:pivotY="61.7"
+                    android:pivotX="54"
+                    android:pivotY="54"
                     android:scaleX="0"
                     android:scaleY="0">
-                    <path android:fillColor="#383A2BB8" android:pathData="M40.93,55.34L57.73,64.74L57.12,45.4Z" />
-                    <path
-                        android:fillColor="#FFFFB0D5"
-                        android:pathData="M40,57L56.8,66.4L56.19,47.06Z"
-                        android:strokeColor="#FFFFB0D5"
-                        android:strokeLineJoin="round"
-                        android:strokeWidth="2.4" />
+                    <!-- Accent slash -->
+                    <path android:fillColor="#FFFFB0D5"
+                        android:pathData="M62,30 L68,26 L72,30 L66,34 Z" />
+                    <!-- Accent dot -->
+                    <path android:fillColor="#FFFFB0D5"
+                        android:pathData="M74,74 a4,4 0,1 1,0 8 a4,4 0,1 1,0 -8z" />
                 </group>
             </group>
         </vector>
     </aapt:attr>
 
+    <!-- ===== Disc pop-in ===== -->
     <target android:name="disc">
         <aapt:attr name="android:animation">
             <set>
@@ -85,6 +146,17 @@
         </aapt:attr>
     </target>
 
+    <!-- ===== Glow ring expands with disc ===== -->
+    <target android:name="glow">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator android:duration="400" android:interpolator="@android:interpolator/decelerate_cubic" android:propertyName="scaleX" android:startOffset="100" android:valueFrom="0" android:valueTo="1" />
+                <objectAnimator android:duration="400" android:interpolator="@android:interpolator/decelerate_cubic" android:propertyName="scaleY" android:startOffset="100" android:valueFrom="0" android:valueTo="1" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <!-- ===== K mark pop-in ===== -->
     <target android:name="play">
         <aapt:attr name="android:animation">
             <set>
@@ -94,21 +166,60 @@
         </aapt:attr>
     </target>
 
-    <target android:name="corner">
+    <!-- ===== Accent details pop-in ===== -->
+    <target android:name="fold">
         <aapt:attr name="android:animation">
             <set>
-                <objectAnimator android:duration="1" android:propertyName="fillAlpha" android:startOffset="620" android:valueFrom="1" android:valueTo="0" />
-                <objectAnimator android:duration="1" android:propertyName="strokeAlpha" android:startOffset="620" android:valueFrom="1" android:valueTo="0" />
+                <objectAnimator android:duration="320" android:interpolator="@android:interpolator/fast_out_slow_in" android:propertyName="scaleX" android:startOffset="520" android:valueFrom="0" android:valueTo="1" />
+                <objectAnimator android:duration="320" android:interpolator="@android:interpolator/fast_out_slow_in" android:propertyName="scaleY" android:startOffset="520" android:valueFrom="0" android:valueTo="1" />
             </set>
         </aapt:attr>
     </target>
 
-    <target android:name="fold">
+    <!-- ===== Orbiting text: continuous rotation ===== -->
+    <target android:name="orbit">
         <aapt:attr name="android:animation">
-            <set>
-                <objectAnimator android:duration="320" android:interpolator="@android:interpolator/fast_out_slow_in" android:propertyName="scaleX" android:startOffset="620" android:valueFrom="0" android:valueTo="1" />
-                <objectAnimator android:duration="320" android:interpolator="@android:interpolator/fast_out_slow_in" android:propertyName="scaleY" android:startOffset="620" android:valueFrom="0" android:valueTo="1" />
-            </set>
+            <objectAnimator
+                android:duration="8000"
+                android:interpolator="@android:interpolator/linear"
+                android:propertyName="rotation"
+                android:repeatCount="infinite"
+                android:repeatMode="restart"
+                android:startOffset="700"
+                android:valueFrom="0"
+                android:valueTo="360" />
+        </aapt:attr>
+    </target>
+
+    <!-- ===== Letters fade in with stagger ===== -->
+    <target android:name="letterK">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:duration="250" android:interpolator="@android:interpolator/decelerate_quad" android:propertyName="fillAlpha" android:startOffset="500" android:valueFrom="0" android:valueTo="0.85" />
+        </aapt:attr>
+    </target>
+    <target android:name="letterA1">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:duration="250" android:interpolator="@android:interpolator/decelerate_quad" android:propertyName="fillAlpha" android:startOffset="560" android:valueFrom="0" android:valueTo="0.85" />
+        </aapt:attr>
+    </target>
+    <target android:name="letterN">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:duration="250" android:interpolator="@android:interpolator/decelerate_quad" android:propertyName="fillAlpha" android:startOffset="620" android:valueFrom="0" android:valueTo="0.85" />
+        </aapt:attr>
+    </target>
+    <target android:name="letterA2">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:duration="250" android:interpolator="@android:interpolator/decelerate_quad" android:propertyName="fillAlpha" android:startOffset="680" android:valueFrom="0" android:valueTo="0.85" />
+        </aapt:attr>
+    </target>
+    <target android:name="letterT">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:duration="250" android:interpolator="@android:interpolator/decelerate_quad" android:propertyName="fillAlpha" android:startOffset="740" android:valueFrom="0" android:valueTo="0.85" />
+        </aapt:attr>
+    </target>
+    <target android:name="letterA3">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:duration="250" android:interpolator="@android:interpolator/decelerate_quad" android:propertyName="fillAlpha" android:startOffset="800" android:valueFrom="0" android:valueTo="0.85" />
         </aapt:attr>
     </target>
 </animated-vector>

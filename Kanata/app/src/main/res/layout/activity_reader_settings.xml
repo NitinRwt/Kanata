@@ -23,7 +23,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="16dp"
                 android:layout_marginTop="32dp"
-                app:cardBackgroundColor="@color/nav_bg_inv"
+                app:cardBackgroundColor="?attr/kanataBackgroundClear"
                 app:cardCornerRadius="16dp"
                 app:cardElevation="0dp">
 
@@ -31,7 +31,7 @@
                     android:id="@+id/readerSettingsBack"
                     android:layout_width="64dp"
                     android:layout_height="64dp"
-                    android:background="@color/nav_bg_inv"
+                    android:background="?attr/kanataBackgroundClear"
                     android:padding="16dp"
                     app:srcCompat="@drawable/ic_round_arrow_back_ios_new_24"
                     app:tint="@color/bg_opp"
@@ -84,7 +84,7 @@
                 android:textColor="?attr/colorSecondary"
                 tools:ignore="TextContrastCheck" />
 
-            <com.google.android.material.switchmaterial.SwitchMaterial
+            <com.google.android.material.materialswitch.MaterialSwitch
                 android:id="@+id/readerSettingsSourceName"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -102,12 +102,11 @@
                 android:textAlignment="viewStart"
                 android:textColor="@color/bg_opp"
                 app:cornerRadius="0dp"
-                app:showText="false"
-                app:thumbTint="@color/button_switch_track">
+                app:showText="false">
 
-            </com.google.android.material.switchmaterial.SwitchMaterial>
+            </com.google.android.material.materialswitch.MaterialSwitch>
 
-            <com.google.android.material.switchmaterial.SwitchMaterial
+            <com.google.android.material.materialswitch.MaterialSwitch
                 android:id="@+id/readerSettingsSystemBars"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -125,10 +124,9 @@
                 android:textColor="@color/bg_opp"
                 app:cornerRadius="0dp"
                 app:drawableTint="?attr/colorPrimary"
-                app:showText="false"
-                app:thumbTint="@color/button_switch_track">
+                app:showText="false">
 
-            </com.google.android.material.switchmaterial.SwitchMaterial>
+            </com.google.android.material.materialswitch.MaterialSwitch>
 
         <app.kanata.others.Xpandable
             android:layout_marginStart="16dp"
@@ -152,7 +150,7 @@
                 app:drawableEndCompat="@drawable/ic_round_arrow_drop_down_24"
                 tools:ignore="TextContrastCheck" />
 
-            <com.google.android.material.switchmaterial.SwitchMaterial
+            <com.google.android.material.materialswitch.MaterialSwitch
                 android:id="@+id/readerSettingsAutoWebToon"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -170,17 +168,16 @@
                 android:textColor="@color/bg_opp"
                 app:cornerRadius="0dp"
                 app:drawableTint="?attr/colorPrimary"
-                app:showText="false"
-                app:thumbTint="@color/button_switch_track">
+                app:showText="false">
 
-            </com.google.android.material.switchmaterial.SwitchMaterial>
+            </com.google.android.material.materialswitch.MaterialSwitch>
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="-8dp"
                 android:layout_marginBottom="8dp"
-                android:alpha="0.58"
+                android:textColor="@color/text_secondary"
                 android:fontFamily="@font/poppins_family"
                 android:paddingStart="32dp"
                 android:paddingEnd="32dp"
@@ -206,7 +203,7 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:alpha="0.58"
+                        android:textColor="@color/text_secondary"
                         android:fontFamily="@font/poppins_bold"
                         android:text="@string/layout" />
 
@@ -223,7 +220,7 @@
                 <androidx.cardview.widget.CardView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    app:cardBackgroundColor="@color/nav_bg_inv"
+                    app:cardBackgroundColor="?attr/kanataBackgroundClear"
                     app:cardCornerRadius="16dp"
                     app:cardElevation="0dp">
 
@@ -242,7 +239,7 @@
                 <androidx.cardview.widget.CardView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    app:cardBackgroundColor="@color/nav_bg_inv"
+                    app:cardBackgroundColor="?attr/kanataBackgroundClear"
                     app:cardCornerRadius="16dp"
                     app:cardElevation="0dp">
 
@@ -260,7 +257,7 @@
                 <androidx.cardview.widget.CardView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    app:cardBackgroundColor="@color/nav_bg_inv"
+                    app:cardBackgroundColor="?attr/kanataBackgroundClear"
                     app:cardCornerRadius="16dp"
                     app:cardElevation="0dp">
 
@@ -296,7 +293,7 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:alpha="0.58"
+                        android:textColor="@color/text_secondary"
                         android:fontFamily="@font/poppins_bold"
                         android:text="@string/direction" />
 
@@ -313,7 +310,7 @@
                 <androidx.cardview.widget.CardView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    app:cardBackgroundColor="@color/nav_bg_inv"
+                    app:cardBackgroundColor="?attr/kanataBackgroundClear"
                     app:cardCornerRadius="16dp"
                     app:cardElevation="0dp">
 
@@ -349,7 +346,7 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:alpha="0.58"
+                        android:textColor="@color/text_secondary"
                         android:fontFamily="@font/poppins_bold"
                         android:text="@string/dual_page" />
 
@@ -366,7 +363,7 @@
                 <androidx.cardview.widget.CardView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    app:cardBackgroundColor="@color/nav_bg_inv"
+                    app:cardBackgroundColor="?attr/kanataBackgroundClear"
                     app:cardCornerRadius="16dp"
                     app:cardElevation="0dp">
 
@@ -385,7 +382,7 @@
                 <androidx.cardview.widget.CardView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    app:cardBackgroundColor="@color/nav_bg_inv"
+                    app:cardBackgroundColor="?attr/kanataBackgroundClear"
                     app:cardCornerRadius="16dp"
                     app:cardElevation="0dp">
 
@@ -403,7 +400,7 @@
                 <androidx.cardview.widget.CardView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    app:cardBackgroundColor="@color/nav_bg_inv"
+                    app:cardBackgroundColor="?attr/kanataBackgroundClear"
                     app:cardCornerRadius="16dp"
                     app:cardElevation="0dp">
 
@@ -425,14 +422,14 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="-8dp"
                 android:layout_marginBottom="8dp"
-                android:alpha="0.58"
+                android:textColor="@color/text_secondary"
                 android:fontFamily="@font/poppins_family"
                 android:paddingStart="32dp"
                 android:paddingEnd="32dp"
                 android:text="@string/dual_page_info"
                 android:textSize="14sp" />
 
-            <com.google.android.material.switchmaterial.SwitchMaterial
+            <com.google.android.material.materialswitch.MaterialSwitch
                 android:id="@+id/readerSettingsOverscroll"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -449,10 +446,9 @@
                 android:textColor="@color/bg_opp"
                 app:cornerRadius="0dp"
                 app:drawableTint="?attr/colorPrimary"
-                app:showText="false"
-                app:thumbTint="@color/button_switch_track" />
+                app:showText="false"/>
 
-            <com.google.android.material.switchmaterial.SwitchMaterial
+            <com.google.android.material.materialswitch.MaterialSwitch
                 android:id="@+id/readerSettingsTrueColors"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -469,22 +465,21 @@
                 android:textColor="@color/bg_opp"
                 app:cornerRadius="0dp"
                 app:drawableTint="?attr/colorPrimary"
-                app:showText="false"
-                app:thumbTint="@color/button_switch_track" />
+                app:showText="false"/>
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="-8dp"
                 android:layout_marginBottom="8dp"
-                android:alpha="0.58"
+                android:textColor="@color/text_secondary"
                 android:fontFamily="@font/poppins_family"
                 android:paddingStart="32dp"
                 android:paddingEnd="32dp"
                 android:text="@string/true_colors_info"
                 android:textSize="14sp" />
 
-            <com.google.android.material.switchmaterial.SwitchMaterial
+            <com.google.android.material.materialswitch.MaterialSwitch
                 android:id="@+id/readerSettingsImageRotation"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -501,10 +496,9 @@
                 android:textColor="@color/bg_opp"
                 app:cornerRadius="0dp"
                 app:drawableTint="?attr/colorPrimary"
-                app:showText="false"
-                app:thumbTint="@color/button_switch_track" />
+                app:showText="false"/>
 
-            <com.google.android.material.switchmaterial.SwitchMaterial
+            <com.google.android.material.materialswitch.MaterialSwitch
                 android:id="@+id/readerSettingsPadding"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -521,10 +515,9 @@
                 android:textColor="@color/bg_opp"
                 app:cornerRadius="0dp"
                 app:drawableTint="?attr/colorPrimary"
-                app:showText="false"
-                app:thumbTint="@color/button_switch_track" />
+                app:showText="false"/>
 
-            <com.google.android.material.switchmaterial.SwitchMaterial
+            <com.google.android.material.materialswitch.MaterialSwitch
                 android:id="@+id/readerSettingsHidePageNumbers"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -541,10 +534,9 @@
                 android:textColor="@color/bg_opp"
                 app:cornerRadius="0dp"
                 app:drawableTint="?attr/colorPrimary"
-                app:showText="false"
-                app:thumbTint="@color/button_switch_track" />
+                app:showText="false"/>
 
-            <com.google.android.material.switchmaterial.SwitchMaterial
+            <com.google.android.material.materialswitch.MaterialSwitch
                 android:id="@+id/readerSettingsHorizontalScrollBar"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -562,10 +554,10 @@
                 app:cornerRadius="0dp"
                 app:drawableTint="?attr/colorPrimary"
                 app:showText="false"
-                app:thumbTint="@color/button_switch_track"
+
                 tools:ignore="TextContrastCheck" />
 
-            <com.google.android.material.switchmaterial.SwitchMaterial
+            <com.google.android.material.materialswitch.MaterialSwitch
                 android:id="@+id/readerSettingsKeepScreenOn"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -582,10 +574,9 @@
                 android:textColor="@color/bg_opp"
                 app:cornerRadius="0dp"
                 app:drawableTint="?attr/colorPrimary"
-                app:showText="false"
-                app:thumbTint="@color/button_switch_track" />
+                app:showText="false"/>
 
-            <com.google.android.material.switchmaterial.SwitchMaterial
+            <com.google.android.material.materialswitch.MaterialSwitch
                 android:id="@+id/readerSettingsVolumeButton"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -602,10 +593,9 @@
                 android:textColor="@color/bg_opp"
                 app:cornerRadius="0dp"
                 app:drawableTint="?attr/colorPrimary"
-                app:showText="false"
-                app:thumbTint="@color/button_switch_track" />
+                app:showText="false"/>
 
-            <com.google.android.material.switchmaterial.SwitchMaterial
+            <com.google.android.material.materialswitch.MaterialSwitch
                 android:id="@+id/readerSettingsWrapImages"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -622,22 +612,21 @@
                 android:textColor="@color/bg_opp"
                 app:cornerRadius="0dp"
                 app:drawableTint="?attr/colorPrimary"
-                app:showText="false"
-                app:thumbTint="@color/button_switch_track" />
+                app:showText="false"/>
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="-8dp"
                 android:layout_marginBottom="8dp"
-                android:alpha="0.58"
+                android:textColor="@color/text_secondary"
                 android:fontFamily="@font/poppins_family"
                 android:paddingStart="32dp"
                 android:paddingEnd="32dp"
                 android:text="@string/wrap_images_info"
                 android:textSize="14sp" />
 
-            <com.google.android.material.switchmaterial.SwitchMaterial
+            <com.google.android.material.materialswitch.MaterialSwitch
                 android:id="@+id/readerSettingsLongClickImage"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -654,8 +643,7 @@
                 android:textColor="@color/bg_opp"
                 app:cornerRadius="0dp"
                 app:drawableTint="?attr/colorPrimary"
-                app:showText="false"
-                app:thumbTint="@color/button_switch_track" />
+                app:showText="false"/>
 
         </app.kanata.others.Xpandable>
 
@@ -671,7 +659,7 @@
                 android:textColor="?attr/colorSecondary"
                 tools:ignore="TextContrastCheck" />
 
-            <com.google.android.material.switchmaterial.SwitchMaterial
+            <com.google.android.material.materialswitch.MaterialSwitch
                 android:id="@+id/readerSettingsAskUpdateProgress"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -689,24 +677,23 @@
                 android:textColor="@color/bg_opp"
                 app:cornerRadius="0dp"
                 app:drawableTint="?attr/colorPrimary"
-                app:showText="false"
-                app:thumbTint="@color/button_switch_track">
+                app:showText="false">
 
-            </com.google.android.material.switchmaterial.SwitchMaterial>
+            </com.google.android.material.materialswitch.MaterialSwitch>
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="-8dp"
                 android:layout_marginBottom="8dp"
-                android:alpha="0.58"
+                android:textColor="@color/text_secondary"
                 android:fontFamily="@font/poppins_family"
                 android:paddingStart="32dp"
                 android:paddingEnd="32dp"
                 android:text="@string/ask_update_progress_info_chap"
                 android:textSize="14sp" />
 
-            <com.google.android.material.switchmaterial.SwitchMaterial
+            <com.google.android.material.materialswitch.MaterialSwitch
                 android:id="@+id/readerSettingsAskUpdateDoujins"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -724,10 +711,9 @@
                 android:textColor="@color/bg_opp"
                 app:cornerRadius="0dp"
                 app:drawableTint="?attr/colorPrimary"
-                app:showText="false"
-                app:thumbTint="@color/button_switch_track">
+                app:showText="false">
 
-            </com.google.android.material.switchmaterial.SwitchMaterial>
+            </com.google.android.material.materialswitch.MaterialSwitch>
 
         </LinearLayout>
     </LinearLayout>

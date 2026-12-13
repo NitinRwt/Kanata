@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Kanata type scale, all Poppins. The theme maps Material's text slots onto these, so buttons, chips,
+     dialogs and fields use them without per-layout styling -->
+<resources>
+    <!-- Screen titles such as "Settings" -->
+    <style name="TextAppearance.Kanata.Display" parent="TextAppearance.Material3.DisplaySmall">
+        <item name="fontFamily">@font/poppins_semi_bold</item>
+        <item name="android:fontFamily">@font/poppins_semi_bold</item>
+        <item name="android:textSize">32sp</item>
+        <item name="android:letterSpacing">-0.025</item>
+        <item name="android:lineSpacingMultiplier">0.92</item>
+    </style>
+
+    <!-- Titles of a page's main subject: an anime's name, a dialog's title -->
+    <style name="TextAppearance.Kanata.Headline" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="fontFamily">@font/poppins_bold</item>
+        <item name="android:fontFamily">@font/poppins_bold</item>
+        <item name="android:textSize">22sp</item>
+    </style>
+
+    <!-- Section headers: "Continue watching", "Recently updated" -->
+    <style name="TextAppearance.Kanata.Title" parent="TextAppearance.Material3.TitleLarge">
+        <item name="fontFamily">@font/poppins_bold</item>
+        <item name="android:fontFamily">@font/poppins_bold</item>
+        <item name="android:textSize">18sp</item>
+    </style>
+
+    <!-- Card and row titles -->
+    <style name="TextAppearance.Kanata.Subtitle" parent="TextAppearance.Material3.TitleMedium">
+        <item name="fontFamily">@font/poppins_semi_bold</item>
+        <item name="android:fontFamily">@font/poppins_semi_bold</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+
+    <style name="TextAppearance.Kanata.Body" parent="TextAppearance.Material3.BodyLarge">
+        <item name="fontFamily">@font/poppins</item>
+        <item name="android:fontFamily">@font/poppins</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+
+    <!-- Buttons, chips, tabs -->
+    <style name="TextAppearance.Kanata.Label" parent="TextAppearance.Material3.LabelLarge">
+        <item name="fontFamily">@font/poppins_bold</item>
+        <item name="android:fontFamily">@font/poppins_bold</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:letterSpacing">0.01</item>
+    </style>
+
+    <!-- Metadata under titles: "12 episodes", "Updated 2h ago" -->
+    <style name="TextAppearance.Kanata.Caption" parent="TextAppearance.Material3.BodySmall">
+        <item name="fontFamily">@font/poppins</item>
+        <item name="android:fontFamily">@font/poppins</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textColor">@color/text_secondary</item>
+    </style>
+
+    <!-- View styles for TextViews: style="@style/Kanata.Text.Caption". The theme's default font and text
+         colour outrank android:textAppearance, so a TextView only gets a style's weight and colour this way -->
+    <style name="Kanata.Text.Display" parent="TextAppearance.Kanata.Display" />
+    <!-- The one large editorial line of a screen: a featured title, the greeting -->
+    <style name="Kanata.Text.Hero" parent="TextAppearance.Kanata.Display">
+        <item name="android:textSize">36sp</item>
+        <item name="android:letterSpacing">-0.03</item>
+        <item name="android:lineSpacingMultiplier">0.9</item>
+    </style>
+    <!-- Small secondary line that stays readable over artwork -->
+    <style name="Kanata.Text.Meta" parent="TextAppearance.Kanata.Caption">
+        <item name="android:textSize">13sp</item>
+    </style>
+    <style name="Kanata.Text.Headline" parent="TextAppearance.Kanata.Headline" />
+    <style name="Kanata.Text.Title" parent="TextAppearance.Kanata.Title" />
+    <style name="Kanata.Text.Subtitle" parent="TextAppearance.Kanata.Subtitle" />
+    <style name="Kanata.Text.Body" parent="TextAppearance.Kanata.Body" />
+    <style name="Kanata.Text.Label" parent="TextAppearance.Kanata.Label" />
+    <style name="Kanata.Text.Caption" parent="TextAppearance.Kanata.Caption" />
+    <style name="Kanata.Text.Overline" parent="TextAppearance.Kanata.Overline" />
+
+    <!-- Small accent labels above a title: status, "SUB", "NEW" -->
+    <style name="TextAppearance.Kanata.Overline" parent="TextAppearance.Material3.LabelSmall">
+        <item name="fontFamily">@font/poppins_bold</item>
+        <item name="android:fontFamily">@font/poppins_bold</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:letterSpacing">0.12</item>
+        <item name="android:textColor">?attr/colorPrimary</item>
+    </style>
+</resources>

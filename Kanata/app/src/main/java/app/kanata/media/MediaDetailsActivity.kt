@@ -1,6 +1,7 @@
 package app.kanata.media
 
 import android.animation.ObjectAnimator
+import app.kanata.appearance.themeColor
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Intent
@@ -102,6 +103,15 @@ class MediaDetailsActivity : AppCompatActivity(), AppBarLayout.OnOffsetChangedLi
         media.selected = model.loadSelected(media)
 
         binding.mediaCoverImage.loadImage(media.cover)
+        // The artwork lights the page: the banner melts into the plain background, so the light comes from below,
+        // in the cover's own colour
+        app.kanata.appearance.AmbientDrawable.of(this)?.let { ambient ->
+            ambient.topLight = false
+            app.kanata.appearance.ArtworkColor.load(binding.mediaCoverImage, media.cover) {
+                ambient.tintTo(it, app.kanata.appearance.Appearance.motionEnabled(this))
+            }
+        }
+        if (savedInstanceState == null) app.kanata.appearance.Appearance.recordOpened(media.anime != null)
         binding.mediaCoverImage.setOnLongClickListener {
             ImageViewDialog.newInstance(
                 this,
@@ -361,7 +371,7 @@ class MediaDetailsActivity : AppCompatActivity(), AppBarLayout.OnOffsetChangedLi
             ObjectAnimator.ofFloat(binding.mediaCover, "translationX", screenWidth).setDuration(duration).start()
             ObjectAnimator.ofFloat(binding.mediaCollapseContainer, "translationX", screenWidth).setDuration(duration).start()
             binding.mediaBanner.pause()
-            if (!uiSettings.immersiveMode) this.window.statusBarColor = ContextCompat.getColor(this, R.color.nav_bg)
+            if (!uiSettings.immersiveMode) this.window.statusBarColor = themeColor(R.attr.kanataSurface)
         }
         if (percentage <= percent && isCollapsed) {
             isCollapsed = false

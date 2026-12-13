@@ -15,6 +15,15 @@ import androidx.core.content.ContextCompat
 import androidx.core.view.updateLayoutParams
 import androidx.lifecycle.lifecycleScope
 import app.kanata.*
+import app.kanata.anilist.Anilist
+import app.kanata.appearance.AmbientDrawable
+import app.kanata.appearance.Appearance
+import app.kanata.appearance.AppearanceActivity
+import app.kanata.island.DynamicIsland
+import android.app.DownloadManager
+import android.content.ActivityNotFoundException
+import android.graphics.Outline
+import android.view.ViewOutlineProvider
 import app.kanata.databinding.ActivitySettingsBinding
 import app.kanata.others.AppUpdater
 import app.kanata.others.CustomBottomDialog
@@ -66,6 +75,59 @@ OS Version: $CODENAME $RELEASE ($SDK_INT)
             copyToClipboard(info, false)
             toast("Copied device info")
             return@setOnLongClickListener true
+        }
+        binding.settingsDeviceInfo.setOnClickListener { binding.settingsVersion.performLongClick() }
+
+        // Appearance Studio, with a swatch of the atmosphere in effect
+        binding.settingsAppearancePreview.apply {
+            background = AmbientDrawable.preview(context, Appearance.atmosphere)
+            outlineProvider = object : ViewOutlineProvider() {
+                override fun getOutline(v: View, outline: Outline) = outline.setRoundRect(0, 0, v.width, v.height, 14f.px.toFloat())
+            }
+            clipToOutline = true
+        }
+        binding.settingsAppearanceSummary.text = listOf(
+            getString(Appearance.atmosphere.label),
+            getString(if (Appearance.autoAtmosphere) R.string.settings_changes_daily else R.string.settings_pinned)
+        ).joinToString("  ·  ")
+        binding.settingsAppearance.setOnClickListener { startActivity(Intent(this, AppearanceActivity::class.java)) }
+
+        binding.settingsOpenDownloads.setOnClickListener {
+            try {
+                startActivity(Intent(DownloadManager.ACTION_VIEW_DOWNLOADS))
+            } catch (e: ActivityNotFoundException) {
+                toast("Couldn't find an app to show downloads")
+            }
+        }
+
+        val island = DynamicIsland.settings(this)
+        binding.settingsIsland.isChecked = island.enabled
+        binding.settingsIslandRecent.isEnabled = island.enabled
+        binding.settingsIsland.setOnCheckedChangeListener { _, isChecked ->
+            island.enabled = isChecked
+            binding.settingsIslandRecent.isEnabled = isChecked
+            DynamicIsland.updateSettings(this, island)
+        }
+        binding.settingsIslandRecent.isChecked = island.showRecent
+        binding.settingsIslandRecent.setOnCheckedChangeListener { _, isChecked ->
+            island.showRecent = isChecked
+            DynamicIsland.updateSettings(this, island)
+        }
+
+        if (Anilist.token != null) {
+            binding.settingsAccountName.text = Anilist.username ?: getString(R.string.settings_anilist)
+            binding.settingsAccountAvatar.loadImage(Anilist.avatar)
+            binding.settingsAccountAction.setText(R.string.logout)
+            binding.settingsAccountAction.setOnClickListener {
+                Anilist.removeSavedToken(this)
+                startMainActivity(this)
+            }
+        } else binding.settingsAccountAction.setOnClickListener { Anilist.loginIntent(this) }
+        binding.settingsAnilistLists.setOnClickListener { openLinkInBrowser("https://anilist.co/settings/lists") }
+
+        binding.settingsResetLearned.setOnClickListener {
+            Appearance.resetHistory()
+            toastString(getString(R.string.appearance_reset_done), this)
         }
 
         binding.settingsContainer.updateLayoutParams<ViewGroup.MarginLayoutParams> {

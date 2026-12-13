@@ -64,6 +64,7 @@ import app.kanata.others.AniSkip.getType
 import app.kanata.others.ResettableTimer
 import app.kanata.others.getSerialized
 import app.kanata.parsers.*
+import app.kanata.parsers.anime.extractors.DirectLink
 import app.kanata.settings.PlayerSettings
 import app.kanata.settings.PlayerSettingsActivity
 import app.kanata.settings.UserInterfaceSettings
@@ -80,13 +81,16 @@ import com.google.android.exoplayer2.ui.CaptionStyleCompat.*
 import com.google.android.exoplayer2.upstream.DataSource
 import com.google.android.exoplayer2.upstream.DefaultLoadErrorHandlingPolicy
 import com.google.android.exoplayer2.upstream.HttpDataSource
+import com.google.android.exoplayer2.upstream.LoadErrorHandlingPolicy
 import com.google.android.exoplayer2.upstream.cache.CacheDataSource
 import com.google.android.exoplayer2.util.MimeTypes
 import com.google.android.material.slider.Slider
 import com.lagradost.nicehttp.ignoreAllSSLErrors
+import okhttp3.Request
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.util.*
 import java.util.concurrent.*
 import kotlin.math.max
@@ -799,6 +803,7 @@ class ExoplayerView : AppCompatActivity(), Player.Listener {
                 isTimeStampsLoaded = false
                 episodeLength = 0f
                 media.anime!!.selectedEpisode = episodeArr[index]
+                episodes[media.anime!!.selectedEpisode!!]!!.dropExpiredLinks()
                 model.setMedia(media)
                 model.epChanged.postValue(false)
                 model.setEpisode(episodes[media.anime!!.selectedEpisode!!]!!, "change")
@@ -850,7 +855,7 @@ class ExoplayerView : AppCompatActivity(), Player.Listener {
                 episodeTitle.setSelection(currentEpisodeIndex)
                 if (isInitialized) releasePlayer()
                 playbackPosition = loadData("${media.id}_${it.number}", this) ?: 0
-                initPlayer()
+                checkThenInitPlayer()
                 preloading = false
                 updateProgress()
             }
@@ -1139,7 +1144,7 @@ class ExoplayerView : AppCompatActivity(), Player.Listener {
         exoPlayer = ExoPlayer.Builder(this)
             .setMediaSourceFactory(
                 DefaultMediaSourceFactory(cacheFactory)
-                    .setLoadErrorHandlingPolicy(DefaultLoadErrorHandlingPolicy(6))
+                    .setLoadErrorHandlingPolicy(loadErrorPolicy)
             )
             // Start playing after 1s of buffer instead of 2.5s, but keep up to 2 min buffered for smooth streaming
             .setLoadControl(
@@ -1196,7 +1201,8 @@ class ExoplayerView : AppCompatActivity(), Player.Listener {
         changingServer = true
 
         media.selected!!.server = null
-        saveData("${media.id}_${media.anime!!.selectedEpisode}", exoPlayer.currentPosition, this)
+        // A link found dead before the first play reaches here with no player yet
+        if (isInitialized) saveData("${media.id}_${media.anime!!.selectedEpisode}", exoPlayer.currentPosition, this)
         model.saveSelected(media.id, media.selected!!, this)
         model.onEpisodeClick(
             media, episode.number, this.supportFragmentManager,
@@ -1381,40 +1387,175 @@ class ExoplayerView : AppCompatActivity(), Player.Listener {
         }
     }
 
+    private fun subtitleUris() = mediaItem.localConfiguration?.subtitleConfigurations?.map { it.uri } ?: listOf()
+
+    // Expired or blocked links (4xx, except rate limits) won't come back by retrying the same url, and a broken
+    // subtitle shouldn't stall the video for its retries, so both fail straight away instead of after ~15s
+    private val loadErrorPolicy = object : DefaultLoadErrorHandlingPolicy(6) {
+        override fun getRetryDelayMsFor(loadErrorInfo: LoadErrorHandlingPolicy.LoadErrorInfo): Long {
+            val code = (loadErrorInfo.exception as? HttpDataSource.InvalidResponseCodeException)?.responseCode
+            if (code != null && code in 400..499 && code != 429) return C.TIME_UNSET
+            if (loadErrorInfo.loadEventInfo.dataSpec.uri in subtitleUris()) return C.TIME_UNSET
+            return super.getRetryDelayMsFor(loadErrorInfo)
+        }
+    }
+
     private var playerRetries = 0
+    private var relinked = false
     override fun onPlayerError(error: PlaybackException) {
+        // A broken subtitle file shouldn't stop the video, drop it and carry on
+        val failedUri = (error.cause as? HttpDataSource.HttpDataSourceException)?.dataSpec?.uri
+        if (failedUri != null && failedUri in subtitleUris()) {
+            toast("Couldn't load subtitles, playing without them")
+            mediaItem = mediaItem.buildUpon().setSubtitleConfigurations(listOf()).build()
+            exoPlayer.setMediaItem(mediaItem, exoPlayer.currentPosition)
+            exoPlayer.prepare()
+            return
+        }
         when (error.errorCode) {
             PlaybackException.ERROR_CODE_IO_BAD_HTTP_STATUS, PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED,
             PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT
             -> {
-                // A broken subtitle file shouldn't stop the video, drop it and carry on
-                val failedUri = (error.cause as? HttpDataSource.HttpDataSourceException)?.dataSpec?.uri
-                val subtitleUris = mediaItem.localConfiguration?.subtitleConfigurations?.map { it.uri } ?: listOf()
-                if (failedUri != null && failedUri in subtitleUris) {
-                    mediaItem = mediaItem.buildUpon().setSubtitleConfigurations(listOf()).build()
-                    exoPlayer.setMediaItem(mediaItem, exoPlayer.currentPosition)
-                    exoPlayer.prepare()
-                    return
-                }
-                // Brief CDN hiccups: resume where it stopped before asking to change the server
-                if (playerRetries < 3) {
+                // Brief CDN hiccups: resume where it stopped, a bad status won't fix itself so it skips this
+                if (error.errorCode != PlaybackException.ERROR_CODE_IO_BAD_HTTP_STATUS && playerRetries < 3) {
                     playerRetries++
                     exoPlayer.prepare()
                     return
                 }
+                // Whatever plays next resumes at this position without asking, like a server change
+                saveData("${media.id}_${media.anime!!.selectedEpisode}", exoPlayer.currentPosition, this)
+                changingServer = true
+                // The link has most likely expired, extract this server again before trying another
+                if (!relinked) {
+                    relinked = true
+                    relink()
+                    return
+                }
                 toast("Source Exception : ${error.message}")
-                isPlayerPlaying = true
-                sourceClick()
+                nextServer()
             }
             else
             -> toast("Player Error ${error.errorCode} (${error.errorCodeName}) : ${error.message}")
         }
     }
 
+    // Links that sat around (preloaded, or picked a while ago) may have expired, one quick request finds out
+    // before the player spends its retries on a dead one
+    private fun checkThenInitPlayer() {
+        val ep = episode
+        val video = ep.extractors?.find { it.server.name == ep.selectedExtractor }?.videos?.getOrNull(ep.selectedVideo)
+        if (video == null || relinked || java.lang.System.currentTimeMillis() - ep.linksLoadedAt < FRESH_LINK) return initPlayer()
+        lifecycleScope.launch(Dispatchers.IO) {
+            val dead = isDead(video.url)
+            withContext(Dispatchers.Main) {
+                if (ep !== episode) return@withContext
+                if (dead) {
+                    relinked = true
+                    relink()
+                } else initPlayer()
+            }
+        }
+    }
+
+    private val probeClient by lazy {
+        okHttpClient.newBuilder().apply {
+            ignoreAllSSLErrors()
+            callTimeout(5, TimeUnit.SECONDS)
+        }.build()
+    }
+
+    // A 4xx (other than a rate limit) is how an expired or blocked link answers. Network trouble doesn't count,
+    // the player's own retries deal with that
+    private fun isDead(url: FileUrl): Boolean = try {
+        val request = Request.Builder().url(url.url).apply {
+            (defaultHeaders + url.headers).forEach { header(it.key, it.value) }
+            // Only the first byte, so checking a video file doesn't download it
+            header("Range", "bytes=0-0")
+        }.build()
+        // 416 is a server refusing the byte range, not the link
+        probeClient.newCall(request).execute().use { it.code in 400..499 && it.code != 429 && it.code != 416 }
+    } catch (e: Exception) {
+        false
+    }
+
+    private fun relink() {
+        val server = episode.selectedExtractor
+        val link = episode.link
+        val source = media.selected?.source?.let { model.watchSources?.get(it) }
+        if (server == null || link == null || source == null) return nextServer()
+        toast("Link expired, getting a fresh one")
+        val ep = episode
+        val current = ep.extractors?.find { it.server.name == server }
+        lifecycleScope.launch(Dispatchers.IO) {
+            // A pasted link isn't one of the site's servers, so it's read again from what the user pasted
+            val fresh = if (current is DirectLink) runCatching { current.load() }.getOrNull()
+            else source.loadSingleVideoServer(server, link, ep.extra)
+            withContext(Dispatchers.Main) {
+                if (ep !== episode) return@withContext
+                if (fresh == null || fresh.videos.isEmpty()) return@withContext nextServer()
+                ep.extractors = (ep.extractors.orEmpty().filter { it.server.name != server } + fresh).toMutableList()
+                ep.linksLoadedAt = java.lang.System.currentTimeMillis()
+                model.setEpisode(ep, "relink")
+            }
+        }
+    }
+
+    // Servers that failed for this episode, so moving to the next one never comes back to them
+    private val failedServers = mutableSetOf<String>()
+    private var failedServersOf: String? = null
+
+    // Tries the episode's other servers, the same kind (SUB/DUB) first, and only hands it to the user when none play
+    private fun nextServer() {
+        val ep = episode
+        val link = ep.link
+        val source = media.selected?.source?.let { model.watchSources?.get(it) }
+        if (link == null || source == null) return changeServer()
+        if (failedServersOf != ep.number) {
+            failedServers.clear()
+            failedServersOf = ep.number
+        }
+        val failed = ep.selectedExtractor.orEmpty()
+        failedServers.add(failed)
+        toast("Trying another server")
+        lifecycleScope.launch(Dispatchers.IO) {
+            // The other links are as old as the dead one, so every server is extracted again
+            val fresh = mutableListOf<VideoExtractor>()
+            source.loadByVideoServers(link, ep.extra) { synchronized(fresh) { fresh.add(it) } }
+            fresh.addAll(model.loadOwnLinks(ep))
+            withContext(Dispatchers.Main) {
+                if (ep !== episode) return@withContext
+                ep.extractors = fresh
+                ep.allStreams = true
+                ep.linksLoadedAt = java.lang.System.currentTimeMillis()
+                val kind = failed.substringBefore(" - ", "")
+                val next = fresh.filter { it.server.name !in failedServers }
+                    .sortedByDescending { kind.isNotEmpty() && it.server.name.startsWith("$kind - ") }
+                    .firstOrNull()
+                if (next == null) {
+                    toast("No other server worked, pick one")
+                    isPlayerPlaying = true
+                    return@withContext sourceClick()
+                }
+                ep.selectedExtractor = next.server.name
+                ep.selectedVideo = 0
+                model.setEpisode(ep, "next server")
+            }
+        }
+    }
+
+    // When there's nothing to try automatically, the picker extracts every server again
+    private fun changeServer() {
+        episode.extractors = null
+        episode.allStreams = false
+        isPlayerPlaying = true
+        sourceClick()
+    }
+
     private var isBuffering = true
     override fun onPlaybackStateChanged(playbackState: Int) {
         if (playbackState == ExoPlayer.STATE_READY) {
             playerRetries = 0
+            relinked = false
             exoPlayer.play()
             if (episodeLength == 0f) {
                 episodeLength = exoPlayer.duration.toFloat()
@@ -1677,5 +1818,8 @@ class ExoplayerView : AppCompatActivity(), Player.Listener {
         private const val PIP_PLAY_PAUSE = 1
         private const val PIP_REWIND = 2
         private const val PIP_FORWARD = 3
+
+        // Links younger than this are played without checking them first
+        private const val FRESH_LINK = 2 * 60 * 1000L
     }
 }

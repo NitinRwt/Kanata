@@ -173,9 +173,12 @@
         android:clickable="true"
         android:focusable="true"
         android:visibility="gone"
-        app:cardBackgroundColor="#54000000"
-        app:cardCornerRadius="16dp"
+        app:cardBackgroundColor="@color/player_glass_tint"
+        app:cardCornerRadius="@dimen/glass_radius_pill"
+        app:cardElevation="0dp"
         app:rippleColor="#54FFFFFF"
+        app:strokeColor="@color/player_glass_border"
+        app:strokeWidth="@dimen/glass_border_width"
         tools:visibility="visible">
 
         <LinearLayout
@@ -248,7 +251,7 @@
                 android:valueTo="10"
                 app:labelBehavior="gone"
                 app:thumbElevation="0dp"
-                app:trackColorInactive="@color/pink_500_25"
+                app:trackColorInactive="#33FFFFFF"
                 app:trackHeight="24dp" />
 
             <ImageView
@@ -290,7 +293,7 @@
                 android:valueTo="10"
                 app:labelBehavior="gone"
                 app:thumbElevation="0dp"
-                app:trackColorInactive="@color/pink_500_25"
+                app:trackColorInactive="#33FFFFFF"
                 app:trackHeight="24dp" />
 
             <ImageView

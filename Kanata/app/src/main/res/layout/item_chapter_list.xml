@@ -31,16 +31,16 @@
                 android:fontFamily="@font/poppins_bold"
                 android:singleLine="true"
                 android:text="@string/chap"
-                android:textSize="14dp"
-                tools:ignore="SpUsage" />
+                android:textSize="14sp"
+ />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/poppins_bold"
                 android:text="@string/colon"
-                android:textSize="14dp"
-                tools:ignore="SpUsage" />
+                android:textSize="14sp"
+ />
 
             <TextView
                 android:id="@+id/itemChapterNumber"
@@ -49,8 +49,8 @@
                 android:ellipsize="end"
                 android:fontFamily="@font/poppins_bold"
                 android:singleLine="true"
-                android:textSize="14dp"
-                tools:ignore="SpUsage"
+                android:textSize="14sp"
+
                 tools:text="1" />
 
         </LinearLayout>
@@ -63,9 +63,9 @@
             android:ellipsize="end"
             android:fontFamily="@font/poppins_bold"
             android:maxLines="1"
-            android:textSize="14dp"
+            android:textSize="14sp"
             android:visibility="gone"
-            tools:ignore="SpUsage" />
+ />
 
     </LinearLayout>
 
@@ -74,7 +74,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:alpha="0.33"
-        android:background="@color/bg"
+        android:background="?attr/kanataBackground"
         android:visibility="gone" />
 
     <ImageView

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shown on Home while signed out: what signing in adds, and the way in -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="@dimen/space_xl"
+    android:layout_marginTop="@dimen/space_3xl"
+    android:layout_marginEnd="@dimen/space_xl"
+    android:background="@drawable/bg_surface_card_large"
+    android:orientation="vertical"
+    android:padding="@dimen/space_xl">
+
+    <TextView
+        style="@style/Kanata.Text.Headline"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/home_sign_in_title"
+        android:textColor="@color/bg_opp" />
+
+    <TextView
+        style="@style/Kanata.Text.Body"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_xs"
+        android:text="@string/home_sign_in_desc"
+        android:textColor="@color/text_secondary" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_lg"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/loginButton"
+            style="@style/Widget.Kanata.Button.Hero"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/login"
+            app:icon="@drawable/ic_anilist" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <ImageView
+            android:id="@+id/loginDiscord"
+            style="@style/Kanata.SocialLink"
+            android:layout_marginStart="0dp"
+            android:layout_marginEnd="@dimen/space_xs"
+            android:contentDescription="@string/discord_name"
+            android:src="@drawable/ic_discord" />
+
+        <ImageView
+            android:id="@+id/loginGithub"
+            style="@style/Kanata.SocialLink"
+            android:layout_marginStart="0dp"
+            android:layout_marginEnd="@dimen/space_xs"
+            android:contentDescription="@string/github_name"
+            android:src="@drawable/ic_github" />
+
+        <ImageView
+            android:id="@+id/loginTelegram"
+            style="@style/Kanata.SocialLink"
+            android:layout_marginStart="0dp"
+            android:layout_marginEnd="0dp"
+            android:contentDescription="@string/telegram_name"
+            android:src="@drawable/ic_telegram" />
+    </LinearLayout>
+</LinearLayout>

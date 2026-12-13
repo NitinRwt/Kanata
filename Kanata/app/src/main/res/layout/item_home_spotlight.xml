@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A tall editorial card: artwork, title and genres -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:paddingStart="@dimen/space_xs"
+    android:paddingEnd="@dimen/space_xs"
+    android:stateListAnimator="@animator/glass_press">
+
+    <FrameLayout
+        android:layout_width="248dp"
+        android:layout_height="320dp">
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/itemImage"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="?attr/kanataSurface"
+            android:importantForAccessibility="no"
+            android:scaleType="centerCrop"
+            app:shapeAppearanceOverlay="@style/ShapeAppearance.Kanata.CardLarge"
+            tools:src="@tools:sample/backgrounds/scenic" />
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:importantForAccessibility="no"
+            android:src="@drawable/scrim_bottom"
+            app:shapeAppearanceOverlay="@style/ShapeAppearance.Kanata.CardLarge" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:orientation="vertical"
+            android:padding="@dimen/space_xl">
+
+            <TextView
+                android:id="@+id/itemBadge"
+                style="@style/Kanata.Text.Overline"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="#D9FFFFFF"
+                tools:text="9.1  ·  Movie" />
+
+            <TextView
+                android:id="@+id/itemTitle"
+                style="@style/Kanata.Text.Headline"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_xxs"
+                android:ellipsize="end"
+                android:lineSpacingMultiplier="0.95"
+                android:maxLines="2"
+                android:textColor="@android:color/white"
+                android:textSize="20sp"
+                tools:text="Beyond the Journey" />
+
+            <TextView
+                android:id="@+id/itemMeta"
+                style="@style/Kanata.Text.Caption"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_xxs"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="#CCFFFFFF"
+                tools:text="Adventure  ·  Drama  ·  Fantasy" />
+        </LinearLayout>
+    </FrameLayout>
+</FrameLayout>

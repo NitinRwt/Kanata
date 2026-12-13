@@ -1,6 +1,7 @@
 package app.kanata.media
 
 import android.os.Bundle
+import app.kanata.appearance.themeColor
 import android.view.View
 import android.view.ViewGroup
 import androidx.activity.viewModels
@@ -32,7 +33,7 @@ class StudioActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         initActivity(this)
-        this.window.statusBarColor = ContextCompat.getColor(this, R.color.nav_bg)
+        this.window.statusBarColor = themeColor(R.attr.kanataSurface)
 
         val screenWidth = resources.displayMetrics.run { widthPixels / density }
 

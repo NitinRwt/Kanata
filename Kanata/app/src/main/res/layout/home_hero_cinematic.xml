@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cinematic hero: full-bleed artwork that melts into the atmosphere, the title low on the left -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="560dp"
+    android:clipChildren="true">
+
+    <ImageView
+        android:id="@+id/heroImage"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no"
+        android:scaleType="centerCrop"
+        tools:src="@tools:sample/backgrounds/scenic" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="160dp"
+        android:background="@drawable/scrim_top" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/scrim_hero" />
+
+    <LinearLayout
+        android:id="@+id/heroGreetingBlock"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/space_xl"
+        android:layout_marginTop="@dimen/space_sm"
+        android:layout_marginEnd="132dp"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/heroDate"
+            style="@style/Kanata.Text.Overline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:alpha="0.8"
+            android:textColor="@android:color/white"
+            tools:text="Sunday 15 November" />
+
+        <TextView
+            android:id="@+id/heroGreeting"
+            style="@style/Kanata.Text.Headline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@android:color/white"
+            tools:text="Good evening" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/heroContent"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/space_xl"
+        android:paddingEnd="@dimen/space_xl"
+        android:paddingBottom="@dimen/space_sm">
+
+        <TextView
+            android:id="@+id/heroOverline"
+            style="@style/Kanata.Text.Overline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            tools:text="Trending now" />
+
+        <TextView
+            android:id="@+id/heroTitle"
+            style="@style/Kanata.Text.Hero"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_xs"
+            android:ellipsize="end"
+            android:maxLines="3"
+            android:textColor="@color/bg_opp"
+            tools:text="Frieren: Beyond Journey's End" />
+
+        <TextView
+            android:id="@+id/heroMeta"
+            style="@style/Kanata.Text.Meta"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_sm"
+            android:ellipsize="end"
+            android:maxLines="1"
+            tools:text="TV  ·  28 episodes  ·  Adventure, Drama  ·  9.1" />
+
+        <ProgressBar
+            android:id="@+id/heroProgress"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="160dp"
+            android:layout_height="4dp"
+            android:layout_marginTop="@dimen/space_md"
+            android:progressDrawable="@drawable/progress_thin"
+            android:visibility="gone"
+            tools:progress="40"
+            tools:visibility="visible" />
+
+        <include layout="@layout/home_hero_actions" />
+    </LinearLayout>
+</FrameLayout>

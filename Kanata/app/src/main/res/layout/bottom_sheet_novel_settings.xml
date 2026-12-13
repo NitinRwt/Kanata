@@ -25,7 +25,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:alpha="0.58"
+            android:textColor="@color/text_secondary"
             android:fontFamily="@font/poppins_bold"
             android:text="@string/theme" />
 
@@ -74,7 +74,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:alpha="0.58"
+            android:textColor="@color/text_secondary"
             android:fontFamily="@font/poppins_bold"
             android:text="@string/font" />
 
@@ -147,23 +147,21 @@
             android:valueFrom="1.0"
             android:valueTo="2.4" />
 
-        <com.google.android.material.switchmaterial.SwitchMaterial
+        <com.google.android.material.materialswitch.MaterialSwitch
             android:id="@+id/novelSettingsJustify"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:fontFamily="@font/poppins_bold"
             android:minHeight="56dp"
-            android:text="@string/justify"
-            app:thumbTint="@color/button_switch_track" />
+            android:text="@string/justify"/>
 
-        <com.google.android.material.switchmaterial.SwitchMaterial
+        <com.google.android.material.materialswitch.MaterialSwitch
             android:id="@+id/novelSettingsKeepScreenOn"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:fontFamily="@font/poppins_bold"
             android:minHeight="56dp"
-            android:text="@string/keep_screen_on"
-            app:thumbTint="@color/button_switch_track" />
+            android:text="@string/keep_screen_on"/>
 
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

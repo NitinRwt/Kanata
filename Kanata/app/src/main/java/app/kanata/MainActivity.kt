@@ -31,7 +31,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import nl.joery.animatedbottombar.AnimatedBottomBar
+import app.kanata.appearance.Appearance
 import java.io.Serializable
 
 
@@ -62,6 +62,8 @@ class MainActivity : AppCompatActivity() {
         }
 
         binding.root.isMotionEventSplittingEnabled = false
+        // The tabs run artwork up under the status bar; pushed screens keep the theme's soft scrim there
+        window.statusBarColor = android.graphics.Color.TRANSPARENT
 
         lifecycleScope.launchWhenStarted {
             if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) {
@@ -127,20 +129,18 @@ class MainActivity : AppCompatActivity() {
                         mainViewPager.isUserInputEnabled = false
                         mainViewPager.adapter = ViewPagerAdapter(supportFragmentManager, lifecycle)
                         mainViewPager.setPageTransformer(ZoomOutPageTransformer(uiSettings))
-                        navbar.setOnTabSelectListener(object :
-                            AnimatedBottomBar.OnTabSelectListener {
-                            override fun onTabSelected(
-                                lastIndex: Int,
-                                lastTab: AnimatedBottomBar.Tab?,
-                                newIndex: Int,
-                                newTab: AnimatedBottomBar.Tab
-                            ) {
-                                navbar.animate().translationZ(12f).setDuration(200).start()
-                                selectedOption = newIndex
-                                mainViewPager.setCurrentItem(newIndex, false)
-                            }
-                        })
-                        navbar.selectTabAt(selectedOption)
+                        if (navbar.selectedIndex == -1) {
+                            navbar.addTab(R.drawable.ic_round_movie_filter_24, R.string.tab_watch)
+                            navbar.addTab(R.drawable.ic_round_home_24, R.string.tab_home)
+                            navbar.addTab(R.drawable.ic_round_import_contacts_24, R.string.tab_read)
+                            navbar.addTab(R.drawable.ic_round_article_24, R.string.feed)
+                        }
+                        navbar.onTabSelected = { index ->
+                            selectedOption = index
+                            Appearance.lastTab = index
+                            mainViewPager.setCurrentItem(index, false)
+                        }
+                        navbar.selectTabAt(selectedOption, animate = false)
                         mainViewPager.post { mainViewPager.setCurrentItem(selectedOption, false) }
 
                         if (loadMedia != null) {
@@ -191,11 +191,11 @@ class MainActivity : AppCompatActivity() {
         override fun createFragment(position: Int): Fragment {
             when (position) {
                 0 -> return AnimeFragment()
-                1 -> return if (Anilist.token != null) HomeFragment() else LoginFragment()
+                1 -> return HomeFragment()
                 2 -> return MangaFragment()
                 3 -> return app.kanata.feed.FeedFragment()
             }
-            return LoginFragment()
+            return HomeFragment()
         }
     }
 

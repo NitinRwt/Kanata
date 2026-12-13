@@ -1,5 +1,6 @@
 package app.kanata.media
 
+import app.kanata.R
 import android.annotation.SuppressLint
 import android.text.Editable
 import android.text.TextWatcher
@@ -46,7 +47,8 @@ class SearchAdapter(private val activity: SearchActivity) : RecyclerView.Adapter
             }
         }
 
-        binding.searchBar.hint = activity.result.type
+        binding.searchBarText.setHint(if (activity.result.type == "MANGA") R.string.search_manga else R.string.search_anime)
+        binding.searchBack.setOnClickListener { activity.onBackPressedDispatcher.onBackPressed() }
         var adult = activity.result.isAdult
         var listOnly = activity.result.onList
 
@@ -74,12 +76,48 @@ class SearchAdapter(private val activity: SearchActivity) : RecyclerView.Adapter
             activity.search()
         }
 
+        fun chip(group: ViewGroup, label: String, onClick: () -> Unit) {
+            val chip = LayoutInflater.from(group.context).inflate(R.layout.item_search_suggestion, group, false) as com.google.android.material.chip.Chip
+            chip.text = label
+            chip.setOnClickListener { onClick() }
+            group.addView(chip)
+        }
+
+        fun suggestions() {
+            val empty = binding.searchBarText.text.isNullOrBlank()
+            val recent = activity.recentSearches()
+            binding.searchRecentContainer.visibility = if (empty && recent.isNotEmpty()) View.VISIBLE else View.GONE
+            binding.searchRecent.removeAllViews()
+            if (empty) recent.forEach { query ->
+                chip(binding.searchRecent, query) {
+                    binding.searchBarText.setText(query)
+                    binding.searchBarText.setSelection(query.length)
+                }
+            }
+            val filtered = !activity.result.genres.isNullOrEmpty()
+            binding.searchSuggestionContainer.visibility = if (empty && !filtered) View.VISIBLE else View.GONE
+            if (binding.searchSuggestions.childCount == 0) SearchActivity.suggestedGenres.forEach { genre ->
+                chip(binding.searchSuggestions, genre) {
+                    activity.result.genres = mutableListOf(genre)
+                    activity.updateChips()
+                    binding.searchSuggestionContainer.visibility = View.GONE
+                    activity.search()
+                }
+            }
+        }
+        suggestions()
+        binding.searchRecentClear.setOnClickListener {
+            activity.clearRecentSearches()
+            suggestions()
+        }
+
         textWatcher = object : TextWatcher {
             override fun afterTextChanged(s: Editable) {}
 
             override fun beforeTextChanged(s: CharSequence, start: Int, count: Int, after: Int) {}
 
             override fun onTextChanged(s: CharSequence, start: Int, before: Int, count: Int) {
+                suggestions()
                 searchTitle()
             }
         }
@@ -88,6 +126,7 @@ class SearchAdapter(private val activity: SearchActivity) : RecyclerView.Adapter
         binding.searchBarText.setOnEditorActionListener { _, actionId, _ ->
             return@setOnEditorActionListener when (actionId) {
                 EditorInfo.IME_ACTION_SEARCH -> {
+                    activity.rememberSearch()
                     searchTitle()
                     binding.searchBarText.clearFocus()
                     imm.hideSoftInputFromWindow(binding.searchBarText.windowToken, 0)
@@ -96,7 +135,6 @@ class SearchAdapter(private val activity: SearchActivity) : RecyclerView.Adapter
                 else                         -> false
             }
         }
-        binding.searchBar.setEndIconOnClickListener { searchTitle() }
 
         binding.searchResultGrid.setOnClickListener {
             it.alpha = 1f

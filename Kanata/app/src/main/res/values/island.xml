@@ -24,4 +24,5 @@
         <item name="android:textColor">@color/bg_opp</item>
         <item name="android:textSize">12sp</item>
     </style>
+    <dimen name="island_main_reserve">56dp</dimen>
 </resources>

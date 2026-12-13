@@ -1,6 +1,7 @@
 package app.kanata.media
 
 import android.os.Bundle
+import app.kanata.appearance.themeColor
 import android.view.View
 import android.view.ViewGroup
 import androidx.activity.viewModels
@@ -118,13 +119,13 @@ class CharacterDetailsActivity : AppCompatActivity(), AppBarLayout.OnOffsetChang
 
         if (percentage >= percent && !isCollapsed) {
             isCollapsed = true
-            if (uiSettings.immersiveMode) this.window.statusBarColor = ContextCompat.getColor(this, R.color.nav_bg)
-            binding.characterAppBar.setBackgroundResource(R.color.nav_bg)
+            if (uiSettings.immersiveMode) this.window.statusBarColor = themeColor(R.attr.kanataSurface)
+            binding.characterAppBar.setBackgroundColor(themeColor(R.attr.kanataSurface))
         }
         if (percentage <= percent && isCollapsed) {
             isCollapsed = false
             if (uiSettings.immersiveMode) this.window.statusBarColor = ContextCompat.getColor(this, R.color.status)
-            binding.characterAppBar.setBackgroundResource(R.color.bg)
+            binding.characterAppBar.setBackgroundColor(themeColor(R.attr.kanataBackground))
         }
     }
 }

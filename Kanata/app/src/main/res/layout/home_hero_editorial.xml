@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Editorial hero: type leads. A large greeting, then one feature on a solid surface -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingStart="@dimen/space_xl"
+    android:paddingEnd="@dimen/space_xl">
+
+    <LinearLayout
+        android:id="@+id/heroGreetingBlock"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_lg"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/heroDate"
+            style="@style/Kanata.Text.Overline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            tools:text="Sunday 15 November" />
+
+        <TextView
+            android:id="@+id/heroGreeting"
+            style="@style/Kanata.Text.Hero"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="96dp"
+            android:textColor="@color/bg_opp"
+            android:textSize="42sp"
+            tools:text="Good evening,\nSoura" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/heroContent"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_2xl"
+        android:background="@drawable/bg_surface_card_large"
+        android:orientation="horizontal"
+        android:padding="@dimen/space_lg">
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/heroImage"
+            android:layout_width="124dp"
+            android:layout_height="184dp"
+            android:importantForAccessibility="no"
+            android:scaleType="centerCrop"
+            app:shapeAppearanceOverlay="@style/ShapeAppearance.Kanata.Card"
+            tools:src="@tools:sample/backgrounds/scenic" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="@dimen/space_lg"
+            android:layout_weight="1"
+            android:gravity="center_vertical"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/heroOverline"
+                style="@style/Kanata.Text.Overline"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                tools:text="Made for you" />
+
+            <TextView
+                android:id="@+id/heroTitle"
+                style="@style/Kanata.Text.Headline"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_xs"
+                android:ellipsize="end"
+                android:lineSpacingMultiplier="0.95"
+                android:maxLines="3"
+                android:textColor="@color/bg_opp"
+                tools:text="Frieren: Beyond Journey's End" />
+
+            <TextView
+                android:id="@+id/heroMeta"
+                style="@style/Kanata.Text.Meta"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_xs"
+                android:ellipsize="end"
+                android:maxLines="2"
+                tools:text="TV  ·  28 episodes  ·  9.1" />
+
+            <ProgressBar
+                android:id="@+id/heroProgress"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="120dp"
+                android:layout_height="4dp"
+                android:layout_marginTop="@dimen/space_md"
+                android:progressDrawable="@drawable/progress_thin"
+                android:visibility="gone" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <include layout="@layout/home_hero_actions" />
+</LinearLayout>

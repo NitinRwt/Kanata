@@ -20,7 +20,38 @@ suspend fun getUserId(update: Runnable) {
     } else update.run()
 }
 
+/** Everything Home shows. Kept in the activity's view model so returning to the tab needs no network */
+class HomeData {
+    var signedIn = false
+    var continueWatching: List<Media>? = null
+    var continueReading: List<Media>? = null
+    var forYou: List<Media>? = null
+    var trending: List<Media>? = null
+    var trendingReads: List<Media>? = null
+    var hiddenGems: List<Media>? = null
+    var different: List<Media>? = null
+    var differentGenre: String? = null
+    var plannedWatch: List<Media>? = null
+    var plannedRead: List<Media>? = null
+    var favAnime: List<Media>? = null
+    var favManga: List<Media>? = null
+    var listImages: List<String?>? = null
+
+    companion object {
+        private val genres = listOf("Mystery", "Slice of Life", "Sports", "Psychological", "Music", "Sci-Fi", "Supernatural", "Romance", "Thriller", "Mecha", "Comedy", "Drama", "Fantasy", "Adventure")
+        private fun day() = (System.currentTimeMillis() / 86_400_000L).toInt()
+
+        /** "Explore something different" walks through the genres, one a day */
+        fun genreOfTheDay() = genres[day() % genres.size]
+
+        /** Hidden gems are highly rated titles well past the famous top of the chart; the page moves on each day */
+        fun gemsPage() = 6 + day() % 6
+    }
+}
+
 class AnilistHomeViewModel : ViewModel() {
+    var home: HomeData? = null
+
     private val listImages: MutableLiveData<ArrayList<String?>> = MutableLiveData<ArrayList<String?>>(arrayListOf())
     fun getListImages(): LiveData<ArrayList<String?>> = listImages
     suspend fun setListImages() = listImages.postValue(Anilist.query.getBannerImages())

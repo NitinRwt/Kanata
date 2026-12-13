@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated: the seven atmospheres. Each is a theme overlay the appearance engine applies on top of
+     Theme.Kanata. The Base.Theme.Kanata.* parents carry the Midnight values so
+     screens that are never overlaid (TV, dialogs with their own theme) still resolve every attribute -->
+<resources>
+    <style name="Base.Theme.Kanata.Material" parent="Theme.Material3.DayNight">
+        <item name="kanataBackground">#07070C</item>
+        <item name="kanataBackgroundClear">#0007070C</item>
+        <item name="kanataSurface">#12121A</item>
+        <item name="kanataSurfaceRaised">#1B1B26</item>
+        <item name="kanataGlowA">#FF5533</item>
+        <item name="kanataGlowB">#6E68F0</item>
+        <item name="kanataGlowStyle">0</item>
+        <item name="kanataGlassTint">#8C12121A</item>
+        <item name="kanataGlassTintStatic">#E612121A</item>
+        <item name="kanataGlassTintSheet">#F21B1B26</item>
+        <item name="kanataHairline">#1FFFFFFF</item>
+        <item name="kanataAccent">#FF7A59</item>
+        <item name="kanataOnAccent">#14080A</item>
+        <item name="colorPrimary">#FF7A59</item>
+        <item name="colorOnPrimary">#14080A</item>
+        <item name="colorSecondary">#A5A0FF</item>
+        <item name="colorSecondaryVariant">#A5A0FF</item>
+    </style>
+    <style name="Base.Theme.Kanata.Leanback" parent="Theme.Leanback">
+        <item name="kanataBackground">#07070C</item>
+        <item name="kanataBackgroundClear">#0007070C</item>
+        <item name="kanataSurface">#12121A</item>
+        <item name="kanataSurfaceRaised">#1B1B26</item>
+        <item name="kanataGlowA">#FF5533</item>
+        <item name="kanataGlowB">#6E68F0</item>
+        <item name="kanataGlowStyle">0</item>
+        <item name="kanataGlassTint">#8C12121A</item>
+        <item name="kanataGlassTintStatic">#E612121A</item>
+        <item name="kanataGlassTintSheet">#F21B1B26</item>
+        <item name="kanataHairline">#1FFFFFFF</item>
+        <item name="kanataAccent">#FF7A59</item>
+        <item name="kanataOnAccent">#14080A</item>
+        <item name="colorPrimary">#FF7A59</item>
+        <item name="colorOnPrimary">#14080A</item>
+        <item name="colorSecondary">#A5A0FF</item>
+        <item name="colorSecondaryVariant">#A5A0FF</item>
+    </style>
+    <style name="ThemeOverlay.Kanata.Atmosphere.Midnight" parent="">
+        <item name="kanataBackground">#07070C</item>
+        <item name="kanataBackgroundClear">#0007070C</item>
+        <item name="kanataSurface">#12121A</item>
+        <item name="kanataSurfaceRaised">#1B1B26</item>
+        <item name="kanataGlowA">#FF5533</item>
+        <item name="kanataGlowB">#6E68F0</item>
+        <item name="kanataGlowStyle">0</item>
+        <item name="kanataGlassTint">#8C12121A</item>
+        <item name="kanataGlassTintStatic">#E612121A</item>
+        <item name="kanataGlassTintSheet">#F21B1B26</item>
+        <item name="kanataHairline">#1FFFFFFF</item>
+        <item name="kanataAccent">#FF7A59</item>
+        <item name="kanataOnAccent">#14080A</item>
+        <item name="colorPrimary">#FF7A59</item>
+        <item name="colorOnPrimary">#14080A</item>
+        <item name="colorSecondary">#A5A0FF</item>
+        <item name="colorSecondaryVariant">#A5A0FF</item>
+    </style>
+    <style name="ThemeOverlay.Kanata.Atmosphere.Aurora" parent="">
+        <item name="kanataBackground">#060914</item>
+        <item name="kanataBackgroundClear">#00060914</item>
+        <item name="kanataSurface">#0F1424</item>
+        <item name="kanataSurfaceRaised">#181F33</item>
+        <item name="kanataGlowA">#4F7CFF</item>
+        <item name="kanataGlowB">#9B5CF6</item>
+        <item name="kanataGlowStyle">1</item>
+        <item name="kanataGlassTint">#8C0F1424</item>
+        <item name="kanataGlassTintStatic">#E60F1424</item>
+        <item name="kanataGlassTintSheet">#F2181F33</item>
+        <item name="kanataHairline">#1FFFFFFF</item>
+        <item name="kanataAccent">#FF8266</item>
+        <item name="kanataOnAccent">#14080A</item>
+        <item name="colorPrimary">#FF8266</item>
+        <item name="colorOnPrimary">#14080A</item>
+        <item name="colorSecondary">#9DB4FF</item>
+        <item name="colorSecondaryVariant">#9DB4FF</item>
+    </style>
+    <style name="ThemeOverlay.Kanata.Atmosphere.Sunset" parent="">
+        <item name="kanataBackground">#0E0807</item>
+        <item name="kanataBackgroundClear">#000E0807</item>
+        <item name="kanataSurface">#1B1210</item>
+        <item name="kanataSurfaceRaised">#271A16</item>
+        <item name="kanataGlowA">#FF5A2B</item>
+        <item name="kanataGlowB">#FFB03A</item>
+        <item name="kanataGlowStyle">2</item>
+        <item name="kanataGlassTint">#8C1B1210</item>
+        <item name="kanataGlassTintStatic">#E61B1210</item>
+        <item name="kanataGlassTintSheet">#F2271A16</item>
+        <item name="kanataHairline">#1FFFFFFF</item>
+        <item name="kanataAccent">#FF7445</item>
+        <item name="kanataOnAccent">#1A0A04</item>
+        <item name="colorPrimary">#FF7445</item>
+        <item name="colorOnPrimary">#1A0A04</item>
+        <item name="colorSecondary">#FFC46B</item>
+        <item name="colorSecondaryVariant">#FFC46B</item>
+    </style>
+    <style name="ThemeOverlay.Kanata.Atmosphere.Mist" parent="">
+        <item name="kanataBackground">#0F1013</item>
+        <item name="kanataBackgroundClear">#000F1013</item>
+        <item name="kanataSurface">#191B1F</item>
+        <item name="kanataSurfaceRaised">#23262B</item>
+        <item name="kanataGlowA">#8892A6</item>
+        <item name="kanataGlowB">#A69C92</item>
+        <item name="kanataGlowStyle">3</item>
+        <item name="kanataGlassTint">#8C191B1F</item>
+        <item name="kanataGlassTintStatic">#E6191B1F</item>
+        <item name="kanataGlassTintSheet">#F223262B</item>
+        <item name="kanataHairline">#1FFFFFFF</item>
+        <item name="kanataAccent">#E8826E</item>
+        <item name="kanataOnAccent">#160A08</item>
+        <item name="colorPrimary">#E8826E</item>
+        <item name="colorOnPrimary">#160A08</item>
+        <item name="colorSecondary">#AEB4CC</item>
+        <item name="colorSecondaryVariant">#AEB4CC</item>
+    </style>
+    <style name="ThemeOverlay.Kanata.Atmosphere.Obsidian" parent="">
+        <item name="kanataBackground">#000000</item>
+        <item name="kanataBackgroundClear">#00000000</item>
+        <item name="kanataSurface">#0D0D0D</item>
+        <item name="kanataSurfaceRaised">#171717</item>
+        <item name="kanataGlowA">#FFFFFF</item>
+        <item name="kanataGlowB">#8A8A8A</item>
+        <item name="kanataGlowStyle">4</item>
+        <item name="kanataGlassTint">#8C0D0D0D</item>
+        <item name="kanataGlassTintStatic">#E60D0D0D</item>
+        <item name="kanataGlassTintSheet">#F2171717</item>
+        <item name="kanataHairline">#1FFFFFFF</item>
+        <item name="kanataAccent">#ECE6DA</item>
+        <item name="kanataOnAccent">#0A0A0A</item>
+        <item name="colorPrimary">#ECE6DA</item>
+        <item name="colorOnPrimary">#0A0A0A</item>
+        <item name="colorSecondary">#B9B4AA</item>
+        <item name="colorSecondaryVariant">#B9B4AA</item>
+    </style>
+    <style name="ThemeOverlay.Kanata.Atmosphere.Ocean" parent="">
+        <item name="kanataBackground">#030E17</item>
+        <item name="kanataBackgroundClear">#00030E17</item>
+        <item name="kanataSurface">#0A1B28</item>
+        <item name="kanataSurfaceRaised">#122737</item>
+        <item name="kanataGlowA">#1E9BD7</item>
+        <item name="kanataGlowB">#1FD1C1</item>
+        <item name="kanataGlowStyle">1</item>
+        <item name="kanataGlassTint">#8C0A1B28</item>
+        <item name="kanataGlassTintStatic">#E60A1B28</item>
+        <item name="kanataGlassTintSheet">#F2122737</item>
+        <item name="kanataHairline">#1FFFFFFF</item>
+        <item name="kanataAccent">#FF8A73</item>
+        <item name="kanataOnAccent">#14080A</item>
+        <item name="colorPrimary">#FF8A73</item>
+        <item name="colorOnPrimary">#14080A</item>
+        <item name="colorSecondary">#6FD3E8</item>
+        <item name="colorSecondaryVariant">#6FD3E8</item>
+    </style>
+    <style name="ThemeOverlay.Kanata.Atmosphere.Editorial" parent="">
+        <item name="kanataBackground">#110F0C</item>
+        <item name="kanataBackgroundClear">#00110F0C</item>
+        <item name="kanataSurface">#1C1914</item>
+        <item name="kanataSurfaceRaised">#27231C</item>
+        <item name="kanataGlowA">#C9A27A</item>
+        <item name="kanataGlowB">#7A5C45</item>
+        <item name="kanataGlowStyle">3</item>
+        <item name="kanataGlassTint">#8C1C1914</item>
+        <item name="kanataGlassTintStatic">#E61C1914</item>
+        <item name="kanataGlassTintSheet">#F227231C</item>
+        <item name="kanataHairline">#1FFFFFFF</item>
+        <item name="kanataAccent">#F0714F</item>
+        <item name="kanataOnAccent">#180A05</item>
+        <item name="colorPrimary">#F0714F</item>
+        <item name="colorOnPrimary">#180A05</item>
+        <item name="colorSecondary">#D6B48C</item>
+        <item name="colorSecondaryVariant">#D6B48C</item>
+    </style>
+</resources>

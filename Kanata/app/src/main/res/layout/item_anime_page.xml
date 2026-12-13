@@ -19,79 +19,63 @@
             android:layout_width="match_parent"
             android:layout_height="464dp" />
 
+        <!-- Layer 3: floating search and profile, in the same place on every tab -->
         <LinearLayout
             android:id="@+id/animeTitleContainer"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_margin="32dp"
+            android:layout_marginStart="@dimen/space_xl"
+            android:layout_marginTop="@dimen/space_md"
+            android:layout_marginEnd="@dimen/space_xl"
+            android:clipChildren="false"
+            android:clipToPadding="false"
             android:orientation="horizontal">
 
-            <!-- Live blurred glass over the trending banner -->
             <app.kanata.glass.GlassContainer
-                android:layout_width="0dp"
-                android:layout_height="52dp"
-                android:layout_marginTop="4dp"
-                android:layout_marginEnd="8dp"
-                android:layout_weight="1"
-                android:elevation="@dimen/glass_elevation"
-                app:glassBlurTarget="@id/animeTrendingViewPager"
-                app:glassCornerRadius="@dimen/glass_radius_pill"
-                app:glassPressable="false">
-
-            <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/animeSearchBar"
-                style="@style/Widget.Kanata.Glass.TextInputLayout"
-                android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:layout_marginTop="-4dp"
-                android:hint="@string/anime"
-                android:textColorHint="@color/bg_opp"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_marginEnd="@dimen/space_sm"
+                android:layout_weight="1"
+                android:clickable="true"
+                android:elevation="@dimen/elevation_raised"
+                android:focusable="true"
                 android:transitionName="@string/search"
-                app:boxBackgroundColor="@android:color/transparent"
-                app:boxStrokeWidth="0dp"
-                app:boxStrokeWidthFocused="0dp"
-                app:boxCornerRadiusBottomEnd="28dp"
-                app:boxCornerRadiusBottomStart="28dp"
-                app:boxCornerRadiusTopEnd="28dp"
-                app:boxCornerRadiusTopStart="28dp"
-                app:endIconDrawable="@drawable/ic_round_search_24"
-                app:endIconTint="@color/bg_opp"
-                app:hintAnimationEnabled="true">
+                app:glassBlurTarget="@id/animeTrendingViewPager"
+                app:glassCornerRadius="@dimen/glass_radius_pill">
 
-                <AutoCompleteTextView
+                <TextView
                     android:id="@+id/animeSearchBarText"
+                    style="@style/Kanata.Text.Body"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:focusable="false"
-                    android:fontFamily="@font/poppins_bold"
-                    android:inputType="none"
-                    android:padding="8dp"
-                    android:textColor="?android:attr/textColorSecondary"
-                    android:textSize="14sp"
-                    tools:ignore="LabelFor,TextContrastCheck" />
-            </com.google.android.material.textfield.TextInputLayout>
+                    android:layout_height="match_parent"
+                    android:drawablePadding="@dimen/space_sm"
+                    android:gravity="center_vertical"
+                    android:paddingStart="@dimen/space_lg"
+                    android:paddingEnd="@dimen/space_lg"
+                    android:text="@string/search_anime"
+                    android:textColor="@color/text_secondary"
+                    app:drawableStartCompat="@drawable/ic_round_search_24"
+                    app:drawableTint="@color/text_secondary" />
             </app.kanata.glass.GlassContainer>
 
             <app.kanata.glass.GlassContainer
-                android:layout_width="52dp"
-                android:layout_height="52dp"
-                android:layout_marginTop="4dp"
-                android:elevation="@dimen/glass_elevation"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:elevation="@dimen/elevation_raised"
                 app:glassBlurTarget="@id/animeTrendingViewPager"
                 app:glassCornerRadius="@dimen/glass_radius_pill">
 
                 <com.google.android.material.imageview.ShapeableImageView
                     android:id="@+id/animeUserAvatar"
-                    android:layout_width="52dp"
-                    android:layout_height="52dp"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
                     android:contentDescription="@string/settings"
-                    android:scaleType="center"
-                    app:srcCompat="@drawable/ic_round_settings_24"
-                    tools:ignore="ImageContrastCheck" />
-
+                    android:padding="2dp"
+                    android:scaleType="centerCrop"
+                    app:shapeAppearanceOverlay="@style/ShapeAppearance.Kanata.Circle"
+                    app:srcCompat="@drawable/ic_round_person_24" />
             </app.kanata.glass.GlassContainer>
-
         </LinearLayout>
 
         <ProgressBar
@@ -108,8 +92,8 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:clipToPadding="false"
-        android:paddingStart="32dp"
-        android:paddingEnd="32dp"
+        android:paddingStart="@dimen/space_xl"
+        android:paddingEnd="@dimen/space_xl"
         android:scrollbarSize="0dp">
 
         <LinearLayout
@@ -151,15 +135,15 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:clipToPadding="false"
-        android:paddingStart="24dp"
-        android:paddingEnd="24dp">
+        android:paddingStart="@dimen/space_md"
+        android:paddingEnd="@dimen/space_md">
 
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/animeGenre"
+            style="@style/Widget.Kanata.ImageTile"
             android:layout_width="match_parent"
             android:layout_height="72dp"
             android:layout_margin="8dp"
-            app:cardCornerRadius="16dp"
             app:layout_constrainedWidth="true"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toStartOf="@+id/animeCalendar"
@@ -175,11 +159,7 @@
                 tools:ignore="ContentDescription"
                 tools:src="@tools:sample/backgrounds/scenic" />
 
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:alpha="0.75"
-                android:background="@color/bg_black" />
+            <View style="@style/Kanata.ImageScrim" />
 
             <LinearLayout
                 android:layout_width="wrap_content"
@@ -188,30 +168,20 @@
                 android:orientation="vertical">
 
                 <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center"
-                    android:fontFamily="@font/poppins_bold"
-                    android:text="@string/genres"
-                    android:textAllCaps="true"
-                    android:textColor="@color/bg_white"
-                    android:textSize="16sp" />
+                    style="@style/Kanata.ImageTileLabel"
+                    android:text="@string/genres" />
 
-                <View
-                    android:layout_width="64dp"
-                    android:layout_height="2dp"
-                    android:layout_gravity="center"
-                    android:background="?attr/colorPrimary" />
+                <View style="@style/Kanata.ImageTileUnderline" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/animeCalendar"
+            style="@style/Widget.Kanata.ImageTile"
             android:layout_width="match_parent"
             android:layout_height="72dp"
             android:layout_margin="8dp"
             android:layout_marginBottom="16dp"
-            app:cardCornerRadius="16dp"
             app:layout_constrainedWidth="true"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
@@ -227,11 +197,7 @@
                 tools:ignore="ContentDescription"
                 tools:src="@tools:sample/backgrounds/scenic" />
 
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:alpha="0.75"
-                android:background="@color/bg_black" />
+            <View style="@style/Kanata.ImageScrim" />
 
             <LinearLayout
                 android:layout_width="wrap_content"
@@ -240,20 +206,10 @@
                 android:orientation="vertical">
 
                 <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center"
-                    android:fontFamily="@font/poppins_bold"
-                    android:text="@string/release_calendar"
-                    android:textAllCaps="true"
-                    android:textColor="@color/bg_white"
-                    android:textSize="16sp" />
+                    style="@style/Kanata.ImageTileLabel"
+                    android:text="@string/release_calendar" />
 
-                <View
-                    android:layout_width="64dp"
-                    android:layout_height="2dp"
-                    android:layout_gravity="center"
-                    android:background="?attr/colorPrimary" />
+                <View style="@style/Kanata.ImageTileUnderline" />
             </LinearLayout>
 
         </com.google.android.material.card.MaterialCardView>
@@ -264,11 +220,12 @@
         android:id="@+id/animeRecently"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="24dp"
-        android:fontFamily="@font/poppins_bold"
-        android:padding="8dp"
+        android:layout_marginStart="@dimen/space_xl"
+        style="@style/Kanata.Text.Section"
+        android:paddingTop="@dimen/space_2xl"
+        android:paddingBottom="@dimen/space_sm"
         android:text="@string/updated"
-        android:textSize="16sp"
+        android:textColor="@color/bg_opp"
         android:visibility="invisible"
         tools:visibility="visible" />
 
@@ -304,8 +261,8 @@
         android:id="@+id/animePopular"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="24dp"
-        android:layout_marginEnd="24dp"
+        android:layout_marginStart="@dimen/space_xl"
+        android:layout_marginEnd="@dimen/space_xl"
         android:orientation="horizontal"
         android:visibility="invisible">
 
@@ -313,12 +270,13 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:fontFamily="@font/poppins_bold"
-            android:padding="8dp"
-            android:text="@string/popular_anime"
-            android:textSize="16sp" />
+            style="@style/Kanata.Text.Section"
+        android:paddingTop="@dimen/space_2xl"
+        android:paddingBottom="@dimen/space_sm"
+        android:text="@string/popular_anime"
+        android:textColor="@color/bg_opp" />
 
-        <androidx.appcompat.widget.SwitchCompat
+        <com.google.android.material.materialswitch.MaterialSwitch
             android:id="@+id/animeIncludeList"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"

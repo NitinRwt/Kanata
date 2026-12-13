@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Kanata design tokens: spacing, text emphasis, motion and elevation. Glass surface tokens live in
+     glass_tokens.xml and type styles in type.xml. Layouts and styles read these instead of raw values -->
+<resources>
+    <!-- Spacing, on a 4dp grid. space_xl is the screen gutter -->
+    <dimen name="space_xxs">2dp</dimen>
+    <dimen name="space_xs">4dp</dimen>
+    <dimen name="space_sm">8dp</dimen>
+    <dimen name="space_md">12dp</dimen>
+    <dimen name="space_lg">16dp</dimen>
+    <dimen name="space_xl">20dp</dimen>
+    <dimen name="space_2xl">24dp</dimen>
+    <dimen name="space_3xl">32dp</dimen>
+    <dimen name="space_4xl">48dp</dimen>
+    <!-- Smallest comfortable touch target (Material and WCAG) -->
+    <dimen name="touch_target">48dp</dimen>
+
+    <!-- Text emphasis over the app background. Tertiary still keeps 4.5:1 contrast on bg -->
+    <color name="text_secondary">@color/fg</color>
+    <color name="text_tertiary">#8A000000</color>
+
+    <!-- Image tiles and banners: a dark scrim keeps white text readable over any artwork -->
+    <color name="image_scrim">#B3000000</color>
+    <color name="image_scrim_light">#4D000000</color>
+
+    <!-- Tracks of switches, sliders and progress bars on glass -->
+    <color name="glass_track">#1F000000</color>
+
+    <!-- Motion. Short for feedback, medium for small transitions, long for screens and sheets -->
+    <integer name="motion_short">140</integer>
+    <integer name="motion_medium">220</integer>
+    <integer name="motion_long">320</integer>
+
+    <!-- Elevation. Glass mostly floats on its border and sheen, shadows stay soft -->
+    <dimen name="elevation_flat">0dp</dimen>
+    <dimen name="elevation_raised">@dimen/glass_elevation</dimen>
+    <dimen name="elevation_floating">8dp</dimen>
+</resources>

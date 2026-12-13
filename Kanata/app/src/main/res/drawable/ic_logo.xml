@@ -1,11 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Static Kanata logo on a round gradient disc (TV channel logo, Android 8+) -->
+<!-- Static Kanata K logo on a round gradient disc (Settings, TV channel logo) -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
+
+    <!-- Gradient disc background -->
     <path android:pathData="M54,0a54,54 0,1 1,0 108a54,54 0,1 1,0 -108z">
         <aapt:attr name="android:fillColor">
             <gradient android:type="linear" android:startX="0" android:startY="0" android:endX="108" android:endY="108">
@@ -15,17 +17,29 @@
             </gradient>
         </aapt:attr>
     </path>
+
+    <!-- Bold K: left vertical stroke -->
     <path
         android:fillColor="#FFFFFF"
-        android:pathData="M40,28L82,52L56.8,66.4L40,57Z"
-        android:strokeColor="#FFFFFF"
-        android:strokeLineJoin="round"
-        android:strokeWidth="6" />
-    <path android:fillColor="#383A2BB8" android:pathData="M40.93,55.34L57.73,64.74L57.12,45.4Z" />
+        android:pathData="M32,26 L42,26 L42,82 L32,82 Z" />
+
+    <!-- K upper diagonal arm -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M42,48 L42,38 L70,26 L76,26 L76,33 Z" />
+
+    <!-- K lower diagonal leg -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M42,52 L42,62 L70,82 L78,82 L78,74 Z" />
+
+    <!-- Accent slash -->
     <path
         android:fillColor="#FFFFB0D5"
-        android:pathData="M40,57L56.8,66.4L56.19,47.06Z"
-        android:strokeColor="#FFFFB0D5"
-        android:strokeLineJoin="round"
-        android:strokeWidth="2.4" />
+        android:pathData="M62,30 L68,26 L72,30 L66,34 Z" />
+
+    <!-- Accent dot -->
+    <path
+        android:fillColor="#FFFFB0D5"
+        android:pathData="M74,74 a4,4 0,1 1,0 8 a4,4 0,1 1,0 -8z" />
 </vector>

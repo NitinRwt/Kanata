@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A ranked poster: the position as a large numeral beside the artwork -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:stateListAnimator="@animator/glass_press">
+
+    <TextView
+        android:id="@+id/itemRank"
+        android:layout_width="56dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|start"
+        android:layout_marginBottom="36dp"
+        android:fontFamily="@font/poppins_bold"
+        android:gravity="center_horizontal"
+        android:importantForAccessibility="no"
+        android:includeFontPadding="false"
+        android:letterSpacing="-0.08"
+        android:textColor="?attr/colorPrimary"
+        android:textSize="64sp"
+        tools:text="1" />
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="52dp"
+        android:layout_marginEnd="@dimen/space_sm"
+        android:orientation="vertical">
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/itemImage"
+            android:layout_width="124dp"
+            android:layout_height="184dp"
+            android:background="?attr/kanataSurface"
+            android:importantForAccessibility="no"
+            android:scaleType="centerCrop"
+            app:shapeAppearanceOverlay="@style/ShapeAppearance.Kanata.Poster"
+            tools:src="@tools:sample/backgrounds/scenic" />
+
+        <TextView
+            android:id="@+id/itemTitle"
+            style="@style/Kanata.Text.Body"
+            android:layout_width="124dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_sm"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@color/bg_opp"
+            android:textSize="13sp"
+            tools:text="Beyond the Journey" />
+
+        <TextView
+            android:id="@+id/itemMeta"
+            style="@style/Kanata.Text.Caption"
+            android:layout_width="124dp"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textSize="11.5sp"
+            tools:text="Adventure" />
+    </LinearLayout>
+</FrameLayout>

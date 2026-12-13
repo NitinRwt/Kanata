@@ -90,15 +90,14 @@
                 android:orientation="horizontal"
                 android:visibility="gone">
 
-                <com.google.android.material.switchmaterial.SwitchMaterial
+                <com.google.android.material.materialswitch.MaterialSwitch
                     android:id="@+id/animeSourceDubbed"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:checked="false"
                     android:padding="12dp"
                     app:cornerRadius="0dp"
-                    app:showText="false"
-                    app:thumbTint="@color/button_switch_track" />
+                    app:showText="false"/>
 
                 <TextView
                     android:id="@+id/animeSourceDubbedText"

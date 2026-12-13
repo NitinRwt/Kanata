@@ -69,7 +69,6 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
-import nl.joery.animatedbottombar.AnimatedBottomBar
 import java.io.*
 import java.lang.reflect.Field
 import java.util.*
@@ -81,7 +80,7 @@ var navBarHeight = 0
 val Int.dp: Float get() = (this / getSystem().displayMetrics.density)
 val Float.px: Int get() = (this * getSystem().displayMetrics.density).toInt()
 
-lateinit var bottomBar: AnimatedBottomBar
+lateinit var bottomBar: app.kanata.appearance.KanataTabBar
 var selectedOption = 1
 
 object Refresh {
@@ -199,8 +198,14 @@ open class BottomSheetDialogFragment : BottomSheetDialogFragment() {
     override fun onStart() {
         super.onStart()
         dialog?.let { GlassDialog.apply(it) }
-        // Glass sheet with its hairline edge instead of the flat Material surface
-        (view?.parent as? View)?.setBackgroundResource(R.drawable.bg_glass_sheet)
+        // Glass sheet with its hairline edge and drag handle instead of the flat Material surface.
+        // BottomSheetBehavior puts its own shape background on the sheet during the first layout, after
+        // onStart, so ours goes on once that layout has happened
+        (view?.parent as? View)?.doOnLayout { sheet ->
+            sheet.setBackgroundResource(R.drawable.bg_glass_sheet_handle)
+            // Room under the handle, which is only drawn from Android 6
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) sheet.updatePadding(top = sheet.resources.getDimensionPixelSize(R.dimen.space_xl))
+        }
         if (this.resources.configuration.orientation != Configuration.ORIENTATION_PORTRAIT) {
             val behavior = BottomSheetBehavior.from(requireView().parent as View)
             behavior.state = BottomSheetBehavior.STATE_EXPANDED
@@ -287,11 +292,15 @@ class InputFilterMinMax(private val min: Double, private val max: Double, privat
 }
 
 
+/** A tab's content settles in with a short fade and rise. No zoom, no overshoot: the tab bar itself shows the move */
 class ZoomOutPageTransformer(private val uiSettings: UserInterfaceSettings) : ViewPager2.PageTransformer {
     override fun transformPage(view: View, position: Float) {
-        if (position == 0.0f && uiSettings.layoutAnimations) {
-            setAnimation(view.context, view, uiSettings, 300, floatArrayOf(1.3f, 1f, 1.3f, 1f), 0.5f to 0f)
-            ObjectAnimator.ofFloat(view, "alpha", 0f, 1.0f).setDuration((200 * uiSettings.animationSpeed).toLong()).start()
+        if (position == 0.0f && uiSettings.layoutAnimations && app.kanata.appearance.Appearance.motionEnabled(view.context)) {
+            view.alpha = 0f
+            view.translationY = 12f.px.toFloat()
+            view.animate().alpha(1f).translationY(0f)
+                .setDuration((220 * uiSettings.animationSpeed).toLong())
+                .setInterpolator(DecelerateInterpolator()).start()
         }
     }
 }
@@ -480,6 +489,12 @@ class App : MultiDexApplication() {
 
     override fun onCreate() {
         super.onCreate()
+        // Night mode and the atmosphere are settled before the first activity exists, so it is created once,
+        // already in its final colours
+        loadData<UserInterfaceSettings>("ui_settings", this, toast = false)?.darkMode?.let {
+            AppCompatDelegate.setDefaultNightMode(if (it) AppCompatDelegate.MODE_NIGHT_YES else AppCompatDelegate.MODE_NIGHT_NO)
+        }
+        app.kanata.appearance.Appearance.init(this)
         registerActivityLifecycleCallbacks(mFTActivityLifecycleCallbacks)
         DownloadTracker.init(this)
         registerActivityLifecycleCallbacks(DynamicIsland)

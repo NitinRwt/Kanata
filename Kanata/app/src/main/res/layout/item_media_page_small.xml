@@ -140,9 +140,9 @@
                     android:ellipsize="end"
                     android:fontFamily="@font/poppins_bold"
                     android:maxLines="3"
-                    android:textSize="16dp"
+                    android:textSize="16sp"
                     android:transitionName="mediaTitle"
-                    tools:ignore="SpUsage"
+
                     tools:text="@string/slogan" />
 
                 <TextView
@@ -157,8 +157,8 @@
                     android:singleLine="true"
                     android:text="@string/status"
                     android:textColor="?attr/colorPrimary"
-                    android:textSize="14dp"
-                    tools:ignore="SpUsage,TextContrastCheck" />
+                    android:textSize="14sp"
+                    tools:ignore="TextContrastCheck" />
 
             </LinearLayout>
         </LinearLayout>
@@ -179,8 +179,8 @@
                     android:id="@+id/itemCompactTotal"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textSize="14dp"
-                    tools:ignore="SpUsage"
+                    android:textSize="14sp"
+
                     tools:text="100" />
 
                 <TextView
@@ -191,8 +191,8 @@
                     android:ellipsize="end"
                     android:singleLine="true"
                     android:text="@string/eps"
-                    android:textSize="14dp"
-                    tools:ignore="SpUsage" />
+                    android:textSize="14sp"
+ />
 
             </LinearLayout>
 
@@ -206,9 +206,9 @@
                 android:ellipsize="end"
                 android:maxLines="1"
                 android:textAlignment="viewEnd"
-                android:textSize="14dp"
+                android:textSize="14sp"
                 android:transitionName="mediaTitle"
-                tools:ignore="SpUsage"
+
                 tools:text="@string/genres" />
         </LinearLayout>
 

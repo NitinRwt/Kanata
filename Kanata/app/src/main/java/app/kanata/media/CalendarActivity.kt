@@ -1,6 +1,7 @@
 package app.kanata.media
 
 import android.annotation.SuppressLint
+import app.kanata.appearance.themeColor
 import android.os.Bundle
 import android.view.View
 import androidx.activity.viewModels
@@ -30,7 +31,7 @@ class CalendarActivity : AppCompatActivity() {
         binding = ActivityListBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        window.statusBarColor = ContextCompat.getColor(this, R.color.nav_bg)
+        window.statusBarColor = themeColor(R.attr.kanataSurface)
         binding.listTitle.setText(R.string.release_calendar)
         binding.listSort.visibility = View.GONE
 

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Soft brand light for screens without artwork: a vermilion glow up top and an indigo one low down,
+     faint enough to read as depth rather than colour. Glass placed over it has something to blur -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="?attr/kanataBackground" />
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:centerX="0.15"
+                android:centerY="0.12"
+                android:endColor="#00FF5533"
+                android:gradientRadius="90%"
+                android:startColor="#38FF5533"
+                android:type="radial" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:centerX="0.95"
+                android:centerY="0.85"
+                android:endColor="#006E68F0"
+                android:gradientRadius="90%"
+                android:startColor="#386E68F0"
+                android:type="radial" />
+        </shape>
+    </item>
+</layer-list>

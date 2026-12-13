@@ -5,6 +5,7 @@ import app.kanata.loadData
 import app.kanata.parsers.anime.AniWatch
 import app.kanata.parsers.anime.AniWaves
 import app.kanata.parsers.anime.AnimePaheNg
+import app.kanata.parsers.anime.Gogo
 import app.kanata.parsers.anime.HiAnime
 import app.kanata.saveData
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
@@ -19,13 +20,15 @@ enum class SiteType(val label: String, val example: String, private val fingerpr
     ANIWATCH("AniWatch theme", "aniwatch.co.at", "wp-json/hianime/v1"),
     HIANIME("HiAnime theme", "hianime.ro", "otakuthemes"),
     ANIMESTREAM("AnimeStream theme", "animepahe.ng", "ts_configs"),
-    ANIWAVE("AniWave clone", "aniwaves.ru", "ajax/anime");
+    ANIWAVE("AniWave clone", "aniwaves.ru", "ajax/anime"),
+    GOGO("Gogoanime theme", "anitaku.bz", "gogocdn");
 
     fun create(host: String, name: String, saveName: String): AnimeParser = when (this) {
         ANIWATCH -> AniWatch(host, name, saveName)
         HIANIME -> HiAnime(host, name, saveName)
         ANIMESTREAM -> AnimePaheNg(host, name, saveName)
         ANIWAVE -> AniWaves(host, name, saveName)
+        GOGO -> Gogo(host, name, saveName)
     }
 
     fun matches(homepage: String) = fingerprint in homepage
@@ -53,6 +56,7 @@ object SourceRegistry {
         BuiltInSource("HiAnime", "hianime_ro", "https://hianime.ro", SiteType.HIANIME),
         BuiltInSource("AniWaves", "aniwaves_ru", "https://aniwaves.ru", SiteType.ANIWAVE),
         BuiltInSource("AnimePahe.ng", "animepahe_ng", "https://animepahe.ng", SiteType.ANIMESTREAM),
+        BuiltInSource("Gogoanime", "gogo_anitaku_bz", "https://anitaku.bz", SiteType.GOGO),
     )
 
     private const val LINKS = "source_links"

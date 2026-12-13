@@ -24,6 +24,9 @@ import androidx.annotation.DimenRes
 import androidx.annotation.RequiresApi
 import androidx.core.content.ContextCompat
 import app.kanata.R
+import app.kanata.appearance.Appearance
+import app.kanata.appearance.themeColor
+import androidx.core.graphics.ColorUtils
 import kotlin.math.ceil
 import kotlin.math.min
 
@@ -50,12 +53,17 @@ class GlassRenderer(private val host: View, attrs: AttributeSet?, @DimenRes defa
 
     private val borderHighlight = ContextCompat.getColor(context, R.color.glass_border_highlight)
     private val highlight = ContextCompat.getColor(context, R.color.glass_highlight)
-    private val backdropBase = ContextCompat.getColor(context, R.color.bg)
+    private val backdropBase = context.themeColor(R.attr.kanataBackground)
+    // Glass intensity (Appearance Studio): solid never blurs, clear lets more of the backdrop through
+    private val intensity = Appearance.glassIntensity
     private val borderWidth = context.resources.getDimension(R.dimen.glass_border_width)
 
     private val fill = Paint(Paint.ANTI_ALIAS_FLAG)
     private val sheen = Paint(Paint.ANTI_ALIAS_FLAG)
     private val stroke = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE }
+    private val rim = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE }
+    private val rimTop = ColorUtils.setAlphaComponent(borderHighlight, (Color.alpha(borderHighlight) * 2.4f).toInt().coerceAtMost(255))
+    private var rimHeight = -1
     private val rect = RectF()
     private var sheenHeight = -1
 
@@ -66,8 +74,8 @@ class GlassRenderer(private val host: View, attrs: AttributeSet?, @DimenRes defa
         context.obtainStyledAttributes(attrs, R.styleable.Glass).apply {
             cornerRadius = getDimension(R.styleable.Glass_glassCornerRadius, res.getDimension(defaultRadius))
             blurRadius = getDimension(R.styleable.Glass_glassBlurRadius, res.getDimension(R.dimen.glass_blur_radius))
-            tint = getColor(R.styleable.Glass_glassTint, ContextCompat.getColor(context, R.color.glass_tint))
-            staticTint = getColor(R.styleable.Glass_glassStaticTint, ContextCompat.getColor(context, R.color.glass_tint_static))
+            tint = getColor(R.styleable.Glass_glassTint, scaled(context.themeColor(R.attr.kanataGlassTint)))
+            staticTint = getColor(R.styleable.Glass_glassStaticTint, context.themeColor(R.attr.kanataGlassTintStatic))
             borderColor = getColor(R.styleable.Glass_glassBorderColor, ContextCompat.getColor(context, R.color.glass_border))
             pressable = getBoolean(R.styleable.Glass_glassPressable, true)
             blurTargetId = getResourceId(R.styleable.Glass_glassBlurTarget, View.NO_ID)
@@ -81,6 +89,11 @@ class GlassRenderer(private val host: View, attrs: AttributeSet?, @DimenRes defa
             }
         }
         host.clipToOutline = true
+    }
+
+    private fun scaled(color: Int) = when (intensity) {
+        Appearance.GLASS_CLEAR -> ColorUtils.setAlphaComponent(color, (android.graphics.Color.alpha(color) * 0.72f).toInt())
+        else                   -> color
     }
 
     /** Ripple sized to the glass shape, for clickable surfaces */
@@ -118,7 +131,7 @@ class GlassRenderer(private val host: View, attrs: AttributeSet?, @DimenRes defa
         val radius = radiusFor(w, h)
         rect.set(0f, 0f, w.toFloat(), h.toFloat())
 
-        val blurred = backdrop?.draw(canvas, w, h) == true
+        val blurred = intensity != Appearance.GLASS_SOLID && backdrop?.draw(canvas, w, h) == true
         fill.color = if (blurred) tint else staticTint
         canvas.drawRoundRect(rect, radius, radius, fill)
 
@@ -133,10 +146,19 @@ class GlassRenderer(private val host: View, attrs: AttributeSet?, @DimenRes defa
         stroke.color = borderColor
         rect.inset(borderWidth / 2, borderWidth / 2)
         canvas.drawRoundRect(rect, radius, radius, stroke)
-        stroke.strokeWidth = borderWidth / 2
-        stroke.color = borderHighlight
+        // The rim catches light from above: bright along the top edge, fading down the sides, with a faint
+        // return at the bottom, which is what makes the surface read as a thick, curved piece of glass
+        if (rimHeight != h) {
+            rim.shader = LinearGradient(
+                0f, 0f, 0f, h.toFloat(),
+                intArrayOf(rimTop, borderHighlight, Color.TRANSPARENT, borderHighlight),
+                floatArrayOf(0f, 0.35f, 0.8f, 1f), Shader.TileMode.CLAMP
+            )
+            rimHeight = h
+        }
+        rim.strokeWidth = borderWidth
         rect.inset(borderWidth, borderWidth)
-        canvas.drawRoundRect(rect, radius, radius, stroke)
+        canvas.drawRoundRect(rect, radius, radius, rim)
     }
 
     private fun radiusFor(w: Int, h: Int) = min(cornerRadius, min(w, h) / 2f)

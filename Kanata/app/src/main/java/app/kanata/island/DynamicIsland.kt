@@ -116,6 +116,8 @@ object DynamicIsland : Application.ActivityLifecycleCallbacks {
     private fun eligible(activity: Activity) = activity is AppCompatActivity &&
             activity !is ExoplayerView &&
             activity !is MangaReaderActivity &&
+            // The search field lives where the island rests
+            activity !is app.kanata.media.SearchActivity &&
             !activity.javaClass.name.startsWith("app.kanata.tv.") &&
             !isOnTV(activity)
 
@@ -224,7 +226,10 @@ object DynamicIsland : Application.ActivityLifecycleCallbacks {
 
         private fun minTop(): Int {
             val inset = ViewCompat.getRootWindowInsets(content)?.getInsets(WindowInsetsCompat.Type.statusBars())?.top ?: 0
-            return max(statusBarHeight, inset) + margin / 2
+            // The main screen's top row belongs to its floating search and profile controls, so there the island
+            // rests in a row of its own just beneath them
+            val reserve = if (activity is app.kanata.MainActivity) res.getDimensionPixelSize(R.dimen.island_main_reserve) else 0
+            return max(statusBarHeight, inset) + margin / 2 + reserve
         }
 
         private fun position() {

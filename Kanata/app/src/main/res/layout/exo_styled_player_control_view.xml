@@ -50,9 +50,12 @@
                         android:layout_gravity="bottom|end"
                         android:clickable="true"
                         android:focusable="true"
-                        app:cardBackgroundColor="@color/nav_bg_inv"
-                        app:cardCornerRadius="16dp"
-                        app:rippleColor="#54FFFFFF">
+                        app:cardBackgroundColor="@color/player_glass_tint"
+                        app:cardCornerRadius="@dimen/glass_radius_pill"
+                        app:cardElevation="0dp"
+                        app:rippleColor="#54FFFFFF"
+                        app:strokeColor="@color/player_glass_border"
+                        app:strokeWidth="@dimen/glass_border_width">
 
                         <LinearLayout
                             android:layout_width="wrap_content"
@@ -101,10 +104,21 @@
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
+                    android:layout_marginStart="@dimen/space_sm"
+                    android:layout_marginTop="@dimen/space_xs"
+                    android:layout_marginEnd="@dimen/space_sm"
+                    android:layout_marginBottom="@dimen/space_md"
                     android:gravity="bottom"
                     android:orientation="horizontal"
                     app:layout_constraintBottom_toBottomOf="parent">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_player_glass_pill"
+                        android:orientation="horizontal"
+                        android:paddingStart="@dimen/space_xs"
+                        android:paddingEnd="@dimen/space_xs">
 
                     <ImageButton
                         android:id="@+id/exo_settings"
@@ -160,10 +174,20 @@
                         app:tint="#fff"
                         tools:ignore="ContentDescription,SpeakableTextPresentCheck" />
 
+                    </LinearLayout>
+
                     <View
                         android:layout_width="0dp"
                         android:layout_height="match_parent"
                         android:layout_weight="1" />
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_player_glass_pill"
+                        android:orientation="horizontal"
+                        android:paddingStart="@dimen/space_xs"
+                        android:paddingEnd="@dimen/space_xs">
 
                     <ImageButton
                         android:id="@+id/exo_rotate"
@@ -223,7 +247,7 @@
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintEnd_toEndOf="parent"
                         tools:ignore="ContentDescription,SpeakableTextPresentCheck" />
-
+                    </LinearLayout>
                 </LinearLayout>
             </LinearLayout>
 
@@ -234,24 +258,21 @@
                 android:gravity="center"
                 android:orientation="horizontal">
 
-                <androidx.cardview.widget.CardView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    app:cardBackgroundColor="#00FFFFFF"
-                    app:cardCornerRadius="16dp"
-                    app:cardElevation="0dp">
+                <FrameLayout
+                    android:layout_width="60dp"
+                    android:layout_height="60dp"
+                    android:background="@drawable/bg_player_glass_circle">
 
                     <ImageButton
                         android:id="@+id/exo_prev_ep"
                         style="@style/ExoMediaButton.Pause"
-                        android:layout_width="72dp"
-                        android:layout_height="72dp"
-                        android:scaleX="1.5"
-                        android:scaleY="1.5"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:scaleX="1.2"
+                        android:scaleY="1.2"
                         android:src="@drawable/ic_round_skip_previous_24"
                         tools:ignore="ContentDescription,DuplicateSpeakableTextCheck" />
-
-                </androidx.cardview.widget.CardView>
+                </FrameLayout>
 
 
                 <androidx.cardview.widget.CardView
@@ -276,23 +297,22 @@
 
                 </androidx.cardview.widget.CardView>
 
-                <androidx.cardview.widget.CardView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_margin="32dp"
-                    app:cardBackgroundColor="#00FFFFFF"
-                    app:cardCornerRadius="16dp"
-                    app:cardElevation="0dp">
+                <FrameLayout
+                    android:layout_width="84dp"
+                    android:layout_height="84dp"
+                    android:layout_marginStart="@dimen/space_3xl"
+                    android:layout_marginEnd="@dimen/space_3xl"
+                    android:background="@drawable/bg_player_glass_circle">
 
                     <ImageButton
                         android:id="@id/exo_play"
                         style="@style/ExoMediaButton.Play"
-                        android:layout_width="72dp"
-                        android:layout_height="72dp"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
                         android:src="@drawable/anim_play_to_pause"
                         tools:ignore="ContentDescription" />
 
-                </androidx.cardview.widget.CardView>
+                </FrameLayout>
 
                 <androidx.cardview.widget.CardView
                     android:id="@+id/exo_fast_forward_button_cont"
@@ -318,24 +338,21 @@
                 </androidx.cardview.widget.CardView>
 
 
-                <androidx.cardview.widget.CardView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    app:cardBackgroundColor="#00FFFFFF"
-                    app:cardCornerRadius="16dp"
-                    app:cardElevation="0dp">
+                <FrameLayout
+                    android:layout_width="60dp"
+                    android:layout_height="60dp"
+                    android:background="@drawable/bg_player_glass_circle">
 
                     <ImageButton
                         android:id="@+id/exo_next_ep"
-                        android:layout_width="72dp"
-                        android:layout_height="72dp"
-                        android:layout_weight="1"
-                        android:background="?android:attr/selectableItemBackground"
-                        android:scaleX="1.5"
-                        android:scaleY="1.5"
+                        style="@style/ExoMediaButton.Pause"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:scaleX="1.2"
+                        android:scaleY="1.2"
                         android:src="@drawable/ic_round_skip_next_24"
                         tools:ignore="ContentDescription,SpeakableTextPresentCheck" />
-                </androidx.cardview.widget.CardView>
+                </FrameLayout>
             </LinearLayout>
 
             <LinearLayout
@@ -457,7 +474,7 @@
             android:layout_gravity="bottom"
             android:layout_marginStart="8dp"
             android:layout_marginEnd="8dp"
-            android:layout_marginBottom="36dp"
+            android:layout_marginBottom="60dp"
             android:orientation="vertical">
 
             <LinearLayout
@@ -528,9 +545,11 @@
                 android:layout_width="match_parent"
                 android:layout_height="24dp"
                 app:ad_marker_color="#A9FFFFFF"
-                app:bar_height="2dp"
-                app:played_color="@color/pink_700"
-                app:scrubber_color="@color/pink_500"
+                app:bar_height="3dp"
+                app:buffered_color="#66FFFFFF"
+                app:played_color="@color/brand_vermilion"
+                app:scrubber_color="@color/brand_vermilion"
+                app:unplayed_color="#33FFFFFF"
                 tools:ignore="SpeakableTextPresentCheck" />
 
         </LinearLayout>
@@ -542,7 +561,7 @@
             android:layout_marginTop="8dp"
             android:layout_marginEnd="8dp"
             app:cardBackgroundColor="#A8000000"
-            app:cardCornerRadius="16dp"
+            app:cardCornerRadius="24dp"
             app:cardElevation="0dp">
 
             <ImageButton

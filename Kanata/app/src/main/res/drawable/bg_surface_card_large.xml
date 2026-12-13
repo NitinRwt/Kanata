@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Layer 2: a solid content surface with a hairline edge. Content-heavy sections sit on these, not on glass -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="?attr/kanataSurface" />
+    <stroke android:width="@dimen/glass_border_width" android:color="?attr/kanataHairline" />
+    <corners android:radius="@dimen/glass_radius_large" />
+</shape>

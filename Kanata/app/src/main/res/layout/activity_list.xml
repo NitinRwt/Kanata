@@ -16,7 +16,7 @@
     <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/glass_tint_static"
+        android:background="?attr/kanataGlassTintStatic"
         android:theme="@style/Theme.Kanata.AppBarOverlay">
 
         <LinearLayout

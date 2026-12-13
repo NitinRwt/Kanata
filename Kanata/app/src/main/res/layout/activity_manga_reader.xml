@@ -55,8 +55,8 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"
-            app:cardBackgroundColor="#000000"
-            app:cardCornerRadius="16dp"
+            app:cardBackgroundColor="#CC000000"
+            app:cardCornerRadius="@dimen/glass_radius_pill"
             app:contentPadding="8dp"
             app:strokeColor="?attr/colorSecondary"
             app:strokeWidth="2dp">
@@ -93,8 +93,8 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="bottom|center_horizontal"
-            app:cardBackgroundColor="#000000"
-            app:cardCornerRadius="16dp"
+            app:cardBackgroundColor="#CC000000"
+            app:cardCornerRadius="@dimen/glass_radius_pill"
             app:contentPadding="8dp"
             app:strokeColor="?attr/colorSecondary"
             app:strokeWidth="2dp">
@@ -133,8 +133,8 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
-            app:cardBackgroundColor="#000000"
-            app:cardCornerRadius="16dp"
+            app:cardBackgroundColor="#CC000000"
+            app:cardCornerRadius="@dimen/glass_radius_pill"
             app:contentPadding="8dp"
             app:strokeColor="?attr/colorSecondary"
             app:strokeWidth="2dp">
@@ -170,8 +170,8 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
-            app:cardBackgroundColor="#000000"
-            app:cardCornerRadius="16dp"
+            app:cardBackgroundColor="#CC000000"
+            app:cardCornerRadius="@dimen/glass_radius_pill"
             app:contentPadding="8dp"
             app:strokeColor="?attr/colorSecondary"
             app:strokeWidth="2dp">
@@ -336,11 +336,12 @@
                 android:layout_margin="16dp"
                 tools:ignore="UselessParent">
 
+                <!-- Frosted pill behind the page slider; it turns vertical with the reading direction -->
                 <ImageView
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    app:srcCompat="@drawable/rounded_top_nav"
-                    tools:ignore="ContentDescription,ImageContrastCheck" />
+                    android:importantForAccessibility="no"
+                    app:srcCompat="@drawable/bg_player_glass_pill" />
 
                 <com.google.android.material.slider.Slider
                     android:id="@+id/mangaReaderSlider"

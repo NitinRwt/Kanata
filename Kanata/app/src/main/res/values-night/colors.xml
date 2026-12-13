@@ -2,8 +2,8 @@
 <resources>
     <!-- Midnight indigo instead of flat black -->
     <color name="bg">@color/brand_night</color>
-    <color name="fg">#A8EEEEEE</color>
-    <color name="bg_opp">@color/bg_white</color>
+    <color name="fg">#A8F3EFE6</color>
+    <color name="bg_opp">@color/ivory</color>
     <color name="nav_bg">#161624</color>
     <color name="nav_bg_inv">#00161624</color>
     <color name="nav_tab">#40ffffff</color>

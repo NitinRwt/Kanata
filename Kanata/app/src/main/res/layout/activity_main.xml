@@ -25,42 +25,28 @@
         android:layout_height="wrap_content"
         android:layout_gravity="bottom">
 
+        <!-- Layer 3: the tab bar floats over every tab's content and blurs it -->
         <app.kanata.glass.GlassBottomBar
             android:id="@+id/navbarGlass"
-            android:layout_width="312dp"
-            android:layout_height="56dp"
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
             android:layout_gravity="center_horizontal"
-            android:layout_marginTop="16dp"
-            android:layout_marginBottom="32dp"
-            android:elevation="@dimen/glass_elevation"
+            android:layout_marginStart="@dimen/space_2xl"
+            android:layout_marginTop="@dimen/space_lg"
+            android:layout_marginEnd="@dimen/space_2xl"
+            android:layout_marginBottom="@dimen/space_lg"
+            android:elevation="@dimen/elevation_floating"
             android:visibility="gone"
             app:glassBlurTarget="@id/viewpager"
             app:glassPressable="false"
             tools:visibility="visible">
 
-        <!-- Transparent so the glass behind shows; its elevation animations then cast no stray shadow -->
-        <nl.joery.animatedbottombar.AnimatedBottomBar
-            android:id="@+id/navbar"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:background="@android:color/transparent"
-            android:padding="8dp"
-            android:visibility="gone"
-
-            app:abb_animationDuration="300"
-            app:abb_animationInterpolator="@anim/over_shoot"
-            app:abb_badgeBackgroundColor="#F44336"
-
-            app:abb_indicatorColor="?attr/colorSecondary"
-            app:abb_indicatorLocation="bottom"
-            app:abb_indicatorMargin="28dp"
-            app:abb_selectedTabType="text"
-            app:abb_tabColor="@color/nav_tab"
-            app:abb_tabColorDisabled="@color/nav_tab_disabled"
-            app:abb_tabColorSelected="?attr/colorPrimary"
-            app:abb_tabs="@menu/bottom_navbar_menu"
-            app:abb_textAppearance="@style/NavBarText"
-            tools:visibility="visible" />
+            <app.kanata.appearance.KanataTabBar
+                android:id="@+id/navbar"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:visibility="gone"
+                tools:visibility="visible" />
         </app.kanata.glass.GlassBottomBar>
     </FrameLayout>
 

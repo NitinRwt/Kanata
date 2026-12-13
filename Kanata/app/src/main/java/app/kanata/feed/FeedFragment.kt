@@ -48,7 +48,7 @@ class FeedFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        binding.feedHeader.updateLayoutParams<ViewGroup.MarginLayoutParams> { topMargin = statusBarHeight + 8f.px }
+        binding.feedHeader.updateLayoutParams<ViewGroup.MarginLayoutParams> { topMargin = statusBarHeight + 12f.px }
         // The list scrolls under the glass header and above the floating nav bar
         binding.feedHeader.doOnLayout { header ->
             val top = header.bottom + 8f.px

@@ -20,7 +20,7 @@
     </style>
 
     <style name="ModalBottomSheetDialog" parent="Widget.Material3.BottomSheet.Modal">
-        <item name="backgroundTint">@color/glass_tint_sheet</item>
+        <item name="backgroundTint">?attr/kanataGlassTintSheet</item>
         <item name="shapeAppearance">@style/ShapeAppearance.Kanata.Glass.Sheet</item>
     </style>
 
@@ -40,7 +40,7 @@
     </style>
 
     <style name="Widget.Kanata.Glass.Card" parent="Widget.Material3.CardView.Filled">
-        <item name="cardBackgroundColor">@color/glass_tint_static</item>
+        <item name="cardBackgroundColor">?attr/kanataGlassTintStatic</item>
         <item name="strokeColor">@color/glass_border</item>
         <item name="strokeWidth">@dimen/glass_border_width</item>
         <item name="cardCornerRadius">@dimen/glass_radius</item>
@@ -50,7 +50,7 @@
     </style>
 
     <style name="Widget.Kanata.Glass.Button" parent="Widget.Material3.Button.OutlinedButton">
-        <item name="backgroundTint">@color/glass_tint_static</item>
+        <item name="backgroundTint">?attr/kanataGlassTintStatic</item>
         <item name="strokeColor">@color/glass_border</item>
         <item name="strokeWidth">@dimen/glass_border_width</item>
         <item name="cornerRadius">@dimen/glass_radius_pill</item>
@@ -60,7 +60,7 @@
     </style>
 
     <style name="Widget.Kanata.Glass.TextInputLayout" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
-        <item name="boxBackgroundColor">@color/glass_tint_static</item>
+        <item name="boxBackgroundColor">?attr/kanataGlassTintStatic</item>
         <item name="boxStrokeColor">@color/glass_input_stroke</item>
         <item name="boxStrokeWidth">1dp</item>
         <item name="boxStrokeWidthFocused">1.5dp</item>
@@ -73,7 +73,7 @@
 
     <!-- Same glass look for plain text fields: the style above is a dropdown and needs an AutoCompleteTextView -->
     <style name="Widget.Kanata.Glass.TextField" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox">
-        <item name="boxBackgroundColor">@color/glass_tint_static</item>
+        <item name="boxBackgroundColor">?attr/kanataGlassTintStatic</item>
         <item name="boxStrokeColor">@color/glass_input_stroke</item>
         <item name="boxStrokeWidth">1dp</item>
         <item name="boxStrokeWidthFocused">1.5dp</item>
@@ -89,7 +89,7 @@
     </style>
 
     <style name="Widget.Kanata.Glass.AutoComplete" parent="Widget.MaterialComponents.AutoCompleteTextView.OutlinedBox">
-        <item name="dropDownBackgroundTint">@color/glass_tint_sheet</item>
+        <item name="dropDownBackgroundTint">?attr/kanataGlassTintSheet</item>
         <item name="android:popupElevation">@dimen/glass_elevation</item>
     </style>
 
@@ -113,6 +113,98 @@
         <item name="android:fontFamily">@font/poppins_bold</item>
     </style>
 
+    <!-- The primary action of a screen: a solid accent pill -->
+    <style name="Widget.Kanata.Button" parent="Widget.Material3.Button">
+        <item name="cornerRadius">@dimen/glass_radius_pill</item>
+        <item name="android:minHeight">@dimen/touch_target</item>
+        <item name="android:paddingStart">@dimen/space_2xl</item>
+        <item name="android:paddingEnd">@dimen/space_2xl</item>
+        <item name="android:textAppearance">@style/TextAppearance.Kanata.Label</item>
+        <!-- The theme's default font outranks a text appearance, so the weight is set directly too -->
+        <item name="android:fontFamily">@font/poppins_bold</item>
+        <item name="android:stateListAnimator">@animator/glass_press</item>
+    </style>
+
+    <!-- Round glass button for a single icon (close, share, play controls over artwork) -->
+    <style name="Widget.Kanata.Glass.IconButton" parent="Widget.Material3.Button.IconButton.Outlined">
+        <item name="backgroundTint">?attr/kanataGlassTintStatic</item>
+        <item name="strokeColor">@color/glass_border</item>
+        <item name="strokeWidth">@dimen/glass_border_width</item>
+        <item name="iconTint">?attr/colorOnSurface</item>
+        <item name="rippleColor">@color/glass_ripple</item>
+        <item name="android:minWidth">@dimen/touch_target</item>
+        <item name="android:minHeight">@dimen/touch_target</item>
+        <item name="android:stateListAnimator">@animator/glass_press</item>
+    </style>
+
+    <!-- iOS-like pill switch: solid accent when on, frosted glass with a visible edge when off -->
+    <style name="Widget.Kanata.Switch" parent="Widget.Material3.CompoundButton.MaterialSwitch">
+        <item name="trackTint">@color/glass_switch_track</item>
+        <item name="trackDecorationTint">@color/glass_switch_outline</item>
+        <item name="thumbTint">@color/glass_switch_thumb</item>
+        <item name="android:minHeight">@dimen/touch_target</item>
+    </style>
+
+    <style name="Widget.Kanata.Slider" parent="Widget.Material3.Slider">
+        <item name="thumbColor">?attr/colorPrimary</item>
+        <item name="trackColorActive">?attr/colorPrimary</item>
+        <item name="trackColorInactive">@color/glass_track</item>
+        <item name="tickColorActive">?attr/colorOnPrimary</item>
+        <item name="tickColorInactive">@color/text_tertiary</item>
+        <item name="haloColor">@color/glass_ripple</item>
+    </style>
+
+    <style name="Widget.Kanata.CircularProgress" parent="Widget.Material3.CircularProgressIndicator">
+        <item name="indicatorColor">?attr/colorPrimary</item>
+        <item name="trackColor">@color/glass_track</item>
+        <item name="trackCornerRadius">50%</item>
+    </style>
+
+    <style name="Widget.Kanata.LinearProgress" parent="Widget.Material3.LinearProgressIndicator">
+        <item name="indicatorColor">?attr/colorPrimary</item>
+        <item name="trackColor">@color/glass_track</item>
+        <item name="trackCornerRadius">50%</item>
+    </style>
+
+    <!-- A tile with artwork behind its label (Genres, Calendar, Anime list…). Clipped to the glass radius,
+         with the glass hairline so it belongs to the same family as the glass cards -->
+    <style name="Widget.Kanata.ImageTile" parent="Widget.Material3.CardView.Filled">
+        <item name="cardBackgroundColor">?attr/kanataBackground</item>
+        <item name="cardCornerRadius">@dimen/glass_radius</item>
+        <item name="cardElevation">@dimen/elevation_flat</item>
+        <item name="strokeColor">@color/glass_border</item>
+        <item name="strokeWidth">@dimen/glass_border_width</item>
+        <item name="rippleColor">@color/glass_ripple</item>
+        <item name="android:stateListAnimator">@animator/glass_press</item>
+    </style>
+
+    <!-- The dark layer over a tile's artwork -->
+    <style name="Kanata.ImageScrim" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:background">@color/image_scrim</item>
+    </style>
+
+    <!-- The label of an image tile: white on the scrim, with the accent underline below it -->
+    <style name="Kanata.ImageTileLabel" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_gravity">center</item>
+        <item name="android:fontFamily">@font/poppins_bold</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:letterSpacing">0.06</item>
+        <item name="android:textColor">@color/bg_white</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+
+    <style name="Kanata.ImageTileUnderline" parent="">
+        <item name="android:layout_width">40dp</item>
+        <item name="android:layout_height">3dp</item>
+        <item name="android:layout_gravity">center</item>
+        <item name="android:layout_marginTop">@dimen/space_xs</item>
+        <item name="android:background">@drawable/bg_accent_bar</item>
+    </style>
+
     <style name="ShapeAppearance.Kanata.Circle" parent="">
         <item name="cornerFamily">rounded</item>
         <item name="cornerSize">50%</item>
@@ -121,12 +213,59 @@
     <style name="Kanata.SectionTitle" parent="">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_marginStart">20dp</item>
+        <item name="android:layout_marginStart">@dimen/space_xl</item>
         <item name="android:layout_marginTop">28dp</item>
-        <item name="android:layout_marginEnd">20dp</item>
+        <item name="android:layout_marginEnd">@dimen/space_xl</item>
         <item name="android:layout_marginBottom">10dp</item>
+        <item name="android:textAppearance">@style/TextAppearance.Kanata.Title</item>
         <item name="android:fontFamily">@font/poppins_bold</item>
         <item name="android:textSize">18sp</item>
+    </style>
+
+    <!-- Community links (Discord, GitHub, Telegram): a small glass circle around the logo -->
+    <style name="Kanata.SocialLink" parent="">
+        <item name="android:layout_width">@dimen/touch_target</item>
+        <item name="android:layout_height">@dimen/touch_target</item>
+        <item name="android:layout_marginStart">@dimen/space_sm</item>
+        <item name="android:layout_marginEnd">@dimen/space_sm</item>
+        <item name="android:padding">@dimen/space_md</item>
+        <item name="android:background">@drawable/bg_glass_circle</item>
+        <item name="android:foreground">?attr/selectableItemBackgroundBorderless</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="tint">@color/text_secondary</item>
+        <item name="android:stateListAnimator">@animator/glass_press</item>
+    </style>
+
+    <!-- A section title above a row of posters: the posters' artwork starts 28dp in, so the title does too.
+         Over cards and chips (20dp gutter) the plain Kanata.SectionTitle lines up instead -->
+    <style name="Kanata.SectionTitle.Row">
+        <item name="android:layout_marginStart">28dp</item>
+        <item name="android:layout_marginEnd">28dp</item>
+    </style>
+
+    <!-- "Nothing here yet" blocks: a quiet icon, a short line and an optional glass button -->
+    <style name="Kanata.EmptyState.Icon" parent="">
+        <item name="android:layout_width">40dp</item>
+        <item name="android:layout_height">40dp</item>
+        <item name="android:layout_gravity">center_horizontal</item>
+        <item name="android:alpha">0.5</item>
+        <item name="tint">?attr/colorOnSurface</item>
+    </style>
+
+    <style name="Kanata.EmptyState.Text" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/space_sm</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textAppearance">@style/TextAppearance.Kanata.Body</item>
+        <item name="android:textColor">@color/text_secondary</item>
+    </style>
+
+    <style name="Kanata.EmptyState.Button" parent="Widget.Kanata.Glass.Button">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/space_md</item>
     </style>
 
     <style name="Animation.Kanata.Screen" parent="@android:style/Animation.Activity">
@@ -145,14 +284,18 @@
         <item name="cornerFamily">rounded</item>
         <item name="cornerSize">16dp</item>
     </style>
+    <!-- Snackbars float as a frosted glass pane above the content -->
     <style name="MySnackbar" parent="Widget.MaterialComponents.Snackbar">
-        <item name="android:layout_marginLeft">16dp</item>
-        <item name="android:layout_marginRight">16dp</item>
-        <item name="android:background">@drawable/round_corner</item>
+        <item name="android:layout_marginLeft">@dimen/space_lg</item>
+        <item name="android:layout_marginRight">@dimen/space_lg</item>
+        <item name="android:background">@drawable/bg_glass_popup</item>
+        <item name="backgroundTint">@null</item>
     </style>
-    <string name="MySnackBarText" parent="Widget.MaterialComponents.Snackbar.TextView">
+
+    <style name="Widget.Kanata.Snackbar.TextView" parent="Widget.MaterialComponents.Snackbar.TextView">
         <item name="android:textColor">@color/bg_opp</item>
-    </string>
+        <item name="android:textAppearance">@style/TextAppearance.Kanata.Body</item>
+    </style>
     
     <style name="fontTooltip" parent="Widget.Material3.Tooltip">
         <item name="android:padding">8dp</item>
@@ -166,4 +309,157 @@
     </style>
 
     <style name="BottomNavBar" parent="Widget.Material3.BottomNavigationView.ActiveIndicator"/>
+
+    <!-- ─── Redesign: Home and shared pieces ─── -->
+
+    <!-- Round floating control on glass or over artwork (search, avatar, back) -->
+    <style name="Kanata.FloatingIcon" parent="">
+        <item name="android:layout_width">44dp</item>
+        <item name="android:layout_height">44dp</item>
+        <item name="android:scaleType">center</item>
+        <item name="tint">@color/bg_opp</item>
+    </style>
+
+    <!-- Header of a Home section: title left, optional action right -->
+    <style name="Kanata.Text.Section" parent="TextAppearance.Kanata.Title">
+        <item name="android:textSize">20sp</item>
+        <item name="android:letterSpacing">-0.015</item>
+        <item name="fontFamily">@font/poppins_semi_bold</item>
+        <item name="android:fontFamily">@font/poppins_semi_bold</item>
+    </style>
+
+    <style name="ShapeAppearance.Kanata.Poster" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">14dp</item>
+    </style>
+
+    <style name="ShapeAppearance.Kanata.Card" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/glass_radius</item>
+    </style>
+
+    <style name="ShapeAppearance.Kanata.CardLarge" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/glass_radius_large</item>
+    </style>
+
+    <!-- The hero's primary action: compact, never oversized -->
+    <style name="Widget.Kanata.Button.Hero" parent="Widget.Kanata.Button">
+        <item name="android:minHeight">46dp</item>
+        <item name="android:paddingStart">20dp</item>
+        <item name="android:paddingEnd">24dp</item>
+        <item name="iconSize">22dp</item>
+        <item name="iconPadding">6dp</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+
+    <!-- ─── Settings: grouped rows on solid surfaces ─── -->
+
+    <style name="Kanata.Settings.Label" parent="TextAppearance.Kanata.Overline">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginStart">28dp</item>
+        <item name="android:layout_marginTop">28dp</item>
+        <item name="android:layout_marginEnd">28dp</item>
+        <item name="android:layout_marginBottom">@dimen/space_sm</item>
+        <item name="android:textColor">@color/text_secondary</item>
+    </style>
+
+    <style name="Kanata.Settings.Group" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginStart">@dimen/space_xl</item>
+        <item name="android:layout_marginEnd">@dimen/space_xl</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:background">@drawable/bg_surface_card</item>
+        <item name="android:clipToOutline">true</item>
+    </style>
+
+    <style name="Kanata.Settings.Divider" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">1dp</item>
+        <item name="android:layout_marginStart">@dimen/space_lg</item>
+        <item name="android:background">?attr/kanataHairline</item>
+    </style>
+
+    <!-- A row that opens another screen: text left, chevron right -->
+    <style name="Widget.Kanata.Settings.Row" parent="Widget.Material3.Button.TextButton">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">56dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:paddingStart">@dimen/space_lg</item>
+        <item name="android:paddingEnd">@dimen/space_md</item>
+        <item name="android:gravity">start|center_vertical</item>
+        <item name="android:textAlignment">viewStart</item>
+        <item name="android:textColor">@color/bg_opp</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:fontFamily">@font/poppins</item>
+        <item name="fontFamily">@font/poppins</item>
+        <item name="cornerRadius">0dp</item>
+        <item name="icon">@drawable/ic_round_chevron_right_24</item>
+        <item name="iconGravity">end</item>
+        <item name="iconTint">@color/text_tertiary</item>
+        <item name="rippleColor">@color/glass_ripple</item>
+        <item name="android:stateListAnimator">@null</item>
+    </style>
+
+    <style name="Widget.Kanata.Settings.Switch" parent="Widget.Kanata.Switch">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">56dp</item>
+        <item name="android:paddingStart">@dimen/space_lg</item>
+        <item name="android:paddingEnd">@dimen/space_lg</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">@color/bg_opp</item>
+    </style>
+
+    <style name="Kanata.Settings.ChoiceRow" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">56dp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:paddingStart">@dimen/space_lg</item>
+        <item name="android:paddingEnd">@dimen/space_sm</item>
+    </style>
+
+    <style name="Kanata.Settings.ChoiceLabel" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">@color/bg_opp</item>
+    </style>
+
+    <!-- One option of an icon choice. The activity dims the ones that aren't selected -->
+    <style name="Kanata.Settings.Choice" parent="">
+        <item name="android:layout_width">@dimen/touch_target</item>
+        <item name="android:layout_height">@dimen/touch_target</item>
+        <item name="android:alpha">0.33</item>
+        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
+        <item name="tint">@color/bg_opp</item>
+    </style>
+
+    <style name="Kanata.Settings.FeatureRow" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:padding">@dimen/space_lg</item>
+        <item name="android:background">?attr/selectableItemBackground</item>
+    </style>
+
+    <!-- Round back button on a solid surface, the same on every pushed screen -->
+    <style name="Kanata.BackButton" parent="">
+        <item name="android:layout_width">44dp</item>
+        <item name="android:layout_height">44dp</item>
+        <item name="android:background">@drawable/bg_glass_circle</item>
+        <item name="android:foreground">?attr/selectableItemBackgroundBorderless</item>
+        <item name="srcCompat">@drawable/ic_round_arrow_back_ios_new_24</item>
+        <item name="tint">@color/bg_opp</item>
+        <item name="android:stateListAnimator">@animator/glass_press</item>
+    </style>
 </resources>

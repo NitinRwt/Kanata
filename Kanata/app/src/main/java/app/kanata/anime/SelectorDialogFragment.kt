@@ -66,6 +66,7 @@ class SelectorDialogFragment : BottomSheetDialogFragment() {
             if (media != null && !loaded) {
                 loaded = true
                 val ep =  media?.anime?.episodes?.get(media?.anime?.selectedEpisode)
+                ep?.dropExpiredLinks()
                 episode = ep
                 if (ep != null) {
 
@@ -174,7 +175,7 @@ class SelectorDialogFragment : BottomSheetDialogFragment() {
             if (url.toHttpUrlOrNull() == null) return@setOnClickListener status("Paste a full link, starting with https://")
             val ep = episode ?: return@setOnClickListener
             val referer = d.playLinkReferer.text?.toString()?.trim().orEmpty()
-            val name = "Your link" + (ep.extractors.orEmpty().count { it is DirectLink }.takeIf { it > 0 }?.let { " ${it + 1}" } ?: "")
+            val name = "Your link" + (ep.ownLinks.size.takeIf { it > 0 }?.let { " ${it + 1}" } ?: "")
             val extractor = DirectLink(VideoServer(name, FileUrl(url, if (referer.isEmpty()) mapOf() else mapOf("referer" to referer))))
             d.playLinkPlay.isEnabled = false
             status("Loading…")
@@ -186,6 +187,7 @@ class SelectorDialogFragment : BottomSheetDialogFragment() {
                     return@launch
                 }
                 ep.extractors = (ep.extractors.orEmpty() + extractor).toMutableList()
+                ep.ownLinks.add(extractor)
                 ep.selectedExtractor = name
                 ep.selectedVideo = 0
                 media!!.anime!!.episodes?.set(media!!.anime!!.selectedEpisode!!, ep)

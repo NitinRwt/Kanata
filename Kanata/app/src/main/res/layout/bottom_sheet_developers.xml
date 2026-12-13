@@ -19,7 +19,7 @@
         android:id="@+id/devsTitle"
         android:layout_width="match_parent"
         android:layout_height="48dp"
-        android:fontFamily="@font/poppins"
+        android:fontFamily="@font/poppins_semi_bold"
         android:gravity="bottom|center_horizontal"
         android:text="@string/devs"
         android:textSize="20sp"

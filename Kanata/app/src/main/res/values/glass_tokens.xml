@@ -17,6 +17,12 @@
     <color name="glass_input_border">#52000000</color>
     <color name="glass_dim">#33000000</color>
 
+    <!-- Player controls float over video, which is always dark, so these don't change with the theme.
+         Video draws on its own surface that a view can't blur, so the player's glass is frosted -->
+    <color name="player_glass_tint">#2EFFFFFF</color>
+    <color name="player_glass_border">#3DFFFFFF</color>
+    <color name="player_glass_highlight">#1FFFFFFF</color>
+
     <dimen name="glass_radius_small">14dp</dimen>
     <dimen name="glass_radius">20dp</dimen>
     <dimen name="glass_radius_large">28dp</dimen>
@@ -27,7 +33,7 @@
     <dimen name="glass_elevation">4dp</dimen>
 
     <item name="glass_press_scale" format="float" type="dimen">0.96</item>
-    <integer name="glass_press_duration">140</integer>
+    <integer name="glass_press_duration">@integer/motion_short</integer>
 
     <item name="glass_dialog_applied" type="id" />
     <item name="depth3d_scroller" type="id" />

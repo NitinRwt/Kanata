@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The two lists of a signed-in user, as a pair of artwork tiles -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="@dimen/space_lg"
+    android:layout_marginTop="@dimen/space_3xl"
+    android:layout_marginEnd="@dimen/space_lg"
+    android:baselineAligned="false"
+    android:orientation="horizontal">
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/homeAnimeList"
+        style="@style/Widget.Kanata.ImageTile"
+        android:layout_width="0dp"
+        android:layout_height="84dp"
+        android:layout_marginStart="@dimen/space_xs"
+        android:layout_marginEnd="@dimen/space_xs"
+        android:layout_weight="1"
+        app:cardCornerRadius="@dimen/glass_radius">
+
+        <ImageView
+            android:id="@+id/homeAnimeListImage"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:importantForAccessibility="no"
+            android:scaleType="centerCrop" />
+
+        <View style="@style/Kanata.ImageScrim" />
+
+        <TextView
+            style="@style/Kanata.Text.Subtitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|start"
+            android:layout_margin="@dimen/space_md"
+            android:text="@string/anime_list"
+            android:textColor="@android:color/white" />
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/homeMangaList"
+        style="@style/Widget.Kanata.ImageTile"
+        android:layout_width="0dp"
+        android:layout_height="84dp"
+        android:layout_marginStart="@dimen/space_xs"
+        android:layout_marginEnd="@dimen/space_xs"
+        android:layout_weight="1"
+        app:cardCornerRadius="@dimen/glass_radius">
+
+        <ImageView
+            android:id="@+id/homeMangaListImage"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:importantForAccessibility="no"
+            android:scaleType="centerCrop" />
+
+        <View style="@style/Kanata.ImageScrim" />
+
+        <TextView
+            style="@style/Kanata.Text.Subtitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|start"
+            android:layout_margin="@dimen/space_md"
+            android:text="@string/manga_list"
+            android:textColor="@android:color/white" />
+    </com.google.android.material.card.MaterialCardView>
+</LinearLayout>

@@ -37,39 +37,26 @@
         android:textAlignment="center"
         android:visibility="gone" />
 
-    <!-- Live blurred glass header over the scrolling feed -->
+    <!-- Layer 3: the feed's sections as one floating glass control, in the top row like search on the other tabs -->
     <app.kanata.glass.GlassContainer
         android:id="@+id/feedHeader"
-        android:layout_width="match_parent"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="12dp"
-        android:layout_marginTop="8dp"
-        android:layout_marginEnd="12dp"
-        android:elevation="@dimen/glass_elevation"
-        android:paddingStart="16dp"
-        android:paddingTop="10dp"
-        android:paddingEnd="16dp"
-        android:paddingBottom="6dp"
+        android:layout_marginStart="@dimen/space_xl"
+        android:layout_marginTop="@dimen/space_md"
+        android:layout_marginEnd="@dimen/space_xl"
+        android:elevation="@dimen/elevation_raised"
+        android:paddingStart="@dimen/space_sm"
+        android:paddingEnd="@dimen/space_sm"
         app:glassBlurTarget="@id/feedRefresh"
-        app:glassCornerRadius="@dimen/glass_radius_large"
+        app:glassCornerRadius="@dimen/glass_radius_pill"
         app:glassPressable="false">
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:fontFamily="@font/poppins_bold"
-                android:text="@string/feed"
-                android:textSize="24sp" />
 
             <com.google.android.material.chip.ChipGroup
                 android:id="@+id/feedTabs"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
                 app:selectionRequired="true"
                 app:singleLine="true"
                 app:singleSelection="true">
@@ -96,6 +83,5 @@
                     android:layout_height="wrap_content"
                     android:text="@string/community" />
             </com.google.android.material.chip.ChipGroup>
-        </LinearLayout>
     </app.kanata.glass.GlassContainer>
 </FrameLayout>

@@ -1,6 +1,7 @@
 package app.kanata.user
 
 import android.annotation.SuppressLint
+import app.kanata.appearance.themeColor
 import android.os.Bundle
 import android.view.View
 import androidx.activity.viewModels
@@ -29,7 +30,7 @@ class ListActivity : AppCompatActivity() {
         binding = ActivityListBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        window.statusBarColor = ContextCompat.getColor(this, R.color.nav_bg)
+        window.statusBarColor = themeColor(R.attr.kanataSurface)
         val anime = intent.getBooleanExtra("anime", true)
         binding.listTitle.text = intent.getStringExtra("username") + "'s " + (if (anime) "Anime" else "Manga") + " List"
 

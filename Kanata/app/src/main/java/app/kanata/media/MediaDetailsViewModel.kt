@@ -112,8 +112,13 @@ class MediaDetailsViewModel : ViewModel() {
         if (!ep.allStreams || ep.extractors.isNullOrEmpty()) {
             val list = mutableListOf<VideoExtractor>()
             ep.extractors = list
+            ep.linksLoadedAt = System.currentTimeMillis()
             watchSources?.get(i)?.apply {
                 if (!post && post == allowsPreloading) return@apply
+                loadOwnLinks(ep).forEach {
+                    list.add(it)
+                    ep.extractorCallback?.invoke(it)
+                }
                 loadByVideoServers(link, ep.extra) {
                     if (it.videos.isNotEmpty()) {
                         list.add(it)
@@ -132,6 +137,11 @@ class MediaDetailsViewModel : ViewModel() {
                 episode.value = null
             }
         }
+    }
+
+    /** Pasted links come back with the site's, read again as a pasted player page's video expires too */
+    suspend fun loadOwnLinks(ep: Episode): List<VideoExtractor> = ep.ownLinks.mapNotNull {
+        runCatching { it.load() }.getOrNull()?.takeIf { loaded -> loaded.videos.isNotEmpty() }
     }
 
     val timeStamps = MutableLiveData<List<AniSkip.Stamp>?>()
@@ -156,6 +166,7 @@ class MediaDetailsViewModel : ViewModel() {
                 if (!post && post == it.allowsPreloading) null
                 else it.loadSingleVideoServer(server, link, ep.extra)
             } ?: return false)
+            ep.linksLoadedAt = System.currentTimeMillis()
             ep.allStreams = false
         }
         if (post) {

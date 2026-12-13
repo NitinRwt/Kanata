@@ -47,6 +47,9 @@ Pull down to try again.</string>
     <string name="discord">https://discord.gg/5TXAWTU5qr</string>
     <string name="telegram">https://telegram.me/saikou_app</string>
     <string name="github">https://github.com/NitinRwt</string>
+    <string name="discord_name" translatable="false">Discord</string>
+    <string name="telegram_name" translatable="false">Telegram</string>
+    <string name="github_name" translatable="false">GitHub</string>
 
     <string name="home">Home</string>
     <string name="anime">Anime</string>

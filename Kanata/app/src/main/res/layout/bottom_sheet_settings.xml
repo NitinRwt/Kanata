@@ -57,7 +57,7 @@
                 android:layout_width="52dp"
                 android:layout_height="52dp"
                 android:layout_marginTop="4dp"
-                android:backgroundTint="@color/nav_bg_inv"
+                android:backgroundTint="?attr/kanataBackgroundClear"
                 app:cardCornerRadius="26dp">
 
                 <com.google.android.material.imageview.ShapeableImageView

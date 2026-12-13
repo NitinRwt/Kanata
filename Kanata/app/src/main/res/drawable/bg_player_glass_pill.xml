@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Frosted glass for player controls: a light fill, a top sheen and a lit hairline edge -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/player_glass_tint" />
+            <corners android:radius="@dimen/glass_radius_pill" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="270"
+                android:centerY="0.45"
+                android:startColor="@color/player_glass_highlight"
+                android:centerColor="@android:color/transparent"
+                android:endColor="@android:color/transparent" />
+            <corners android:radius="@dimen/glass_radius_pill" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <stroke android:width="@dimen/glass_border_width" android:color="@color/player_glass_border" />
+            <corners android:radius="@dimen/glass_radius_pill" />
+        </shape>
+    </item>
+</layer-list>

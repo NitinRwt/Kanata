@@ -3,10 +3,11 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/genreCard"
+    style="@style/Widget.Kanata.ImageTile"
     android:layout_width="wrap_content"
-    android:layout_height="46dp"
-    android:layout_margin="8dp"
-    app:cardCornerRadius="16dp">
+    android:layout_height="48dp"
+    android:layout_margin="@dimen/space_sm"
+    app:cardCornerRadius="@dimen/glass_radius_small">
 
     <ImageView
         android:id="@+id/genreImage"
@@ -15,11 +16,7 @@
         android:scaleType="centerCrop"
         tools:ignore="ContentDescription" />
 
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:alpha="0.6"
-        android:background="@color/bg_black" />
+    <View style="@style/Kanata.ImageScrim" />
 
     <TextView
         android:id="@+id/genreTitle"

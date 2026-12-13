@@ -1,34 +1,42 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Kanata mark: a play button whose bottom corner folds over like a turned page, for watching and reading.
-     Sized for the 66dp adaptive-icon safe zone -->
+<!-- Kanata "K" lettermark: bold geometric K with a stylish angled cut and accent dot.
+     Sized for the 66dp adaptive-icon safe zone (content within x:28-80, y:24-84) -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- The page, corners rounded by its own stroke -->
+
+    <!-- Bold K: left vertical stroke -->
     <path
         android:fillColor="#FFFFFF"
-        android:pathData="M40,28L82,52L56.8,66.4L40,57Z"
-        android:strokeColor="#FFFFFF"
-        android:strokeLineJoin="round"
-        android:strokeWidth="6" />
-    <!-- Shadow the folded corner casts on it -->
-    <path android:fillColor="@color/icon_fold_shadow" android:pathData="M40.93,55.34L57.73,64.74L57.12,45.4Z" />
-    <!-- The folded corner, showing the page's pink back -->
+        android:pathData="M32,26 L42,26 L42,82 L32,82 Z" />
+
+    <!-- K upper diagonal arm -->
     <path
-        android:pathData="M40,57L56.8,66.4L56.19,47.06Z"
-        android:strokeLineJoin="round"
-        android:strokeWidth="2.4">
+        android:fillColor="#FFFFFF"
+        android:pathData="M42,48 L42,38 L70,26 L76,26 L76,33 Z" />
+
+    <!-- K lower diagonal leg -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M42,52 L42,62 L70,82 L78,82 L78,74 Z" />
+
+    <!-- Accent slash: angled accent line cutting through, gives it edge -->
+    <path android:pathData="M62,30 L68,26 L72,30 L66,34 Z">
         <aapt:attr name="android:fillColor">
-            <gradient android:type="linear" android:startX="40" android:startY="57" android:endX="56.2" android:endY="47.1">
+            <gradient android:type="linear" android:startX="62" android:startY="30" android:endX="72" android:endY="30">
                 <item android:offset="0" android:color="#FFFF8BC2" />
                 <item android:offset="1" android:color="#FFFFD3E8" />
             </gradient>
         </aapt:attr>
-        <aapt:attr name="android:strokeColor">
-            <gradient android:type="linear" android:startX="40" android:startY="57" android:endX="56.2" android:endY="47.1">
+    </path>
+
+    <!-- Accent dot at the lower-right for flair -->
+    <path android:pathData="M74,74 a4,4 0,1 1,0 8 a4,4 0,1 1,0 -8z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="74" android:startY="74" android:endX="82" android:endY="82">
                 <item android:offset="0" android:color="#FFFF8BC2" />
                 <item android:offset="1" android:color="#FFFFD3E8" />
             </gradient>

@@ -40,7 +40,7 @@ class AnimePageAdapter : RecyclerView.Adapter<AnimePageAdapter.AnimePageViewHold
         binding = holder.binding
         trendingViewPager = binding.animeTrendingViewPager
 
-        binding.animeTitleContainer.updatePadding(top = statusBarHeight)
+        binding.animeTitleContainer.updateLayoutParams<ViewGroup.MarginLayoutParams> { topMargin = statusBarHeight + 12f.px }
 
         if (uiSettings.smallView) binding.animeTrendingContainer.updateLayoutParams<ViewGroup.MarginLayoutParams> {
             bottomMargin = (-108f).px
@@ -48,8 +48,7 @@ class AnimePageAdapter : RecyclerView.Adapter<AnimePageAdapter.AnimePageViewHold
 
         updateAvatar()
 
-        binding.animeSearchBar.hint = "ANIME"
-        binding.animeSearchBarText.setOnClickListener {
+        binding.animeSearchBar.setOnClickListener {
             ContextCompat.startActivity(
                 it.context,
                 Intent(it.context, SearchActivity::class.java).putExtra("type", "ANIME"),
@@ -57,9 +56,6 @@ class AnimePageAdapter : RecyclerView.Adapter<AnimePageAdapter.AnimePageViewHold
             )
         }
 
-        binding.animeSearchBar.setEndIconOnClickListener {
-            binding.animeSearchBarText.performClick()
-        }
 
         binding.animeUserAvatar.setSafeOnClickListener {
             SettingsDialogFragment().show((it.context as AppCompatActivity).supportFragmentManager, "dialog")

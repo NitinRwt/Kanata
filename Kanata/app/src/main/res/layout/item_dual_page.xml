@@ -25,7 +25,7 @@
                 android:layout_height="match_parent"
                 android:layout_gravity="center"
                 android:layout_weight="1"
-                android:background="@color/bg"
+                android:background="?attr/kanataBackground"
                 android:focusable="false">
 
                 <app.kanata.NoGestureSubsamplingImageView
@@ -54,7 +54,7 @@
                 android:layout_height="match_parent"
                 android:layout_gravity="center"
                 android:layout_weight="1"
-                android:background="@color/bg"
+                android:background="?attr/kanataBackground"
                 android:focusable="false">
 
                 <app.kanata.NoGestureSubsamplingImageView

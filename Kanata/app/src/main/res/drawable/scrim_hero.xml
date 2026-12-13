@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Melts the foot of a hero image into the atmosphere's background. Two overlapping fades: a long one that
+     quiets the artwork behind the title, a short one that finishes the blend at the bottom edge -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape>
+            <gradient android:angle="90" android:centerColor="?attr/kanataBackgroundClear" android:centerY="0.78" android:endColor="?attr/kanataBackgroundClear" android:startColor="?attr/kanataBackground" />
+        </shape>
+    </item>
+    <item>
+        <shape>
+            <gradient android:angle="90" android:centerColor="?attr/kanataBackgroundClear" android:centerY="0.5" android:endColor="?attr/kanataBackgroundClear" android:startColor="?attr/kanataBackground" />
+        </shape>
+    </item>
+</layer-list>

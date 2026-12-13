@@ -95,6 +95,8 @@ All code is under `app/src/main/java/app/kanata/`.
 | `feed/`, `island/`, `glass/` | Feed tab, Dynamic Island, glass UI |
 | `settings/`, `tv/` | Settings screens and the Android TV interface |
 
+How an episode gets from a source site to the player, and how the player recovers from dead links and subtitles, is explained in [docs/streaming.md](docs/streaming.md). The liquid glass design system (tokens, components, when to use glass) is in [docs/design-system.md](docs/design-system.md).
+
 ## Adding a source
 
 - **Anime mirror:** no code needed. In **Settings → Sources**, add the site's link; Kanata detects which supported site type it is and tests it before saving.

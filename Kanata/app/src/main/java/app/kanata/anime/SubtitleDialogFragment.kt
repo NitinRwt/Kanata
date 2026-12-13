@@ -130,7 +130,11 @@ private val languageNames = mapOf(
  * English is only the fallback when the picked language isn't offered by this server.
  */
 internal fun resolveSubtitle(subtitles: List<Subtitle>, savedLanguage: String?, selectedIndex: Int?): Subtitle? {
+    // Servers label it many ways ("English", "English - CC", "eng", "en-GB"), an exact match left subtitles off
     fun english() = subtitles.find { it.language == "English" || it.language == "en-US" }
+        ?: subtitles.find {
+            it.language.startsWith("English", true) || it.language.equals("eng", true) || it.language.startsWith("en-", true)
+        }
     if (savedLanguage.equals("none", ignoreCase = true)) return null
     if (savedLanguage == null) {
         return selectedIndex?.takeIf { it >= 0 }?.let { subtitles.getOrNull(it) } ?: english()

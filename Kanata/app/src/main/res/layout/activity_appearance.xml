@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Appearance Studio: atmosphere, accent, glass, ambient light, motion and the Home layout -->
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/appearanceScroll"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:overScrollMode="never"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:id="@+id/appearanceContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingBottom="@dimen/space_4xl">
+
+        <ImageButton
+            android:id="@+id/appearanceBack"
+            style="@style/Kanata.BackButton"
+            android:layout_marginStart="@dimen/space_xl"
+            android:layout_marginTop="@dimen/space_md"
+            android:contentDescription="@string/back" />
+
+        <TextView
+            style="@style/Kanata.Text.Hero"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_xl"
+            android:layout_marginTop="@dimen/space_xl"
+            android:layout_marginEnd="@dimen/space_xl"
+            android:text="@string/appearance"
+            android:textColor="@color/bg_opp" />
+
+        <!-- Atmosphere -->
+        <TextView
+            style="@style/Kanata.Settings.Label"
+            android:text="@string/appearance_atmosphere" />
+
+        <HorizontalScrollView
+            android:id="@+id/appearanceAtmosphereScroll"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipToPadding="false"
+            android:paddingStart="@dimen/space_lg"
+            android:paddingEnd="@dimen/space_lg"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:id="@+id/appearanceAtmospheres"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal" />
+        </HorizontalScrollView>
+
+        <LinearLayout
+            style="@style/Kanata.Settings.Group"
+            android:layout_marginTop="@dimen/space_lg">
+
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/appearanceDaily"
+                style="@style/Widget.Kanata.Settings.Switch"
+                android:text="@string/appearance_daily" />
+
+            <TextView
+                style="@style/Kanata.Text.Caption"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingStart="@dimen/space_lg"
+                android:paddingEnd="@dimen/space_lg"
+                android:paddingBottom="@dimen/space_md"
+                android:text="@string/appearance_daily_desc" />
+        </LinearLayout>
+
+        <!-- Accent -->
+        <TextView
+            style="@style/Kanata.Settings.Label"
+            android:text="@string/appearance_accent" />
+
+        <LinearLayout
+            style="@style/Kanata.Settings.Group"
+            android:paddingTop="@dimen/space_md"
+            android:paddingBottom="@dimen/space_md">
+
+            <LinearLayout
+                android:id="@+id/appearanceAccents"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingStart="@dimen/space_sm"
+                android:paddingEnd="@dimen/space_sm" />
+
+            <TextView
+                android:id="@+id/appearanceAccentName"
+                style="@style/Kanata.Text.Caption"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingStart="@dimen/space_lg"
+                android:paddingTop="@dimen/space_xs"
+                android:paddingEnd="@dimen/space_lg"
+                tools:text="Atmosphere" />
+        </LinearLayout>
+
+        <!-- Glass and effects -->
+        <TextView
+            style="@style/Kanata.Settings.Label"
+            android:text="@string/appearance_glass" />
+
+        <LinearLayout style="@style/Kanata.Settings.Group">
+
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/appearanceGlass"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingStart="@dimen/space_md"
+                android:paddingTop="@dimen/space_sm"
+                android:paddingEnd="@dimen/space_md"
+                app:selectionRequired="true"
+                app:singleSelection="true">
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/appearanceGlassSolid"
+                    style="@style/Widget.Kanata.Glass.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/appearance_glass_solid" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/appearanceGlassBalanced"
+                    style="@style/Widget.Kanata.Glass.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/appearance_glass_balanced" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/appearanceGlassClear"
+                    style="@style/Widget.Kanata.Glass.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/appearance_glass_clear" />
+            </com.google.android.material.chip.ChipGroup>
+
+            <TextView
+                style="@style/Kanata.Text.Caption"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingStart="@dimen/space_lg"
+                android:paddingTop="@dimen/space_xs"
+                android:paddingEnd="@dimen/space_lg"
+                android:paddingBottom="@dimen/space_md"
+                android:text="@string/appearance_glass_desc" />
+
+            <View style="@style/Kanata.Settings.Divider" />
+
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/appearanceBackground"
+                style="@style/Widget.Kanata.Settings.Switch"
+                android:text="@string/appearance_background" />
+
+            <View style="@style/Kanata.Settings.Divider" />
+
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/appearanceMotion"
+                style="@style/Widget.Kanata.Settings.Switch"
+                android:text="@string/appearance_motion" />
+        </LinearLayout>
+
+        <!-- Home -->
+        <TextView
+            style="@style/Kanata.Settings.Label"
+            android:text="@string/appearance_home" />
+
+        <LinearLayout style="@style/Kanata.Settings.Group">
+
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/appearanceHomeAuto"
+                style="@style/Widget.Kanata.Settings.Switch"
+                android:text="@string/appearance_home_auto" />
+
+            <TextView
+                style="@style/Kanata.Text.Caption"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingStart="@dimen/space_lg"
+                android:paddingEnd="@dimen/space_lg"
+                android:paddingBottom="@dimen/space_md"
+                android:text="@string/appearance_home_auto_desc" />
+
+            <LinearLayout
+                android:id="@+id/appearanceHomeLayouts"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+        </LinearLayout>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

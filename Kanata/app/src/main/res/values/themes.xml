@@ -1,13 +1,9 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <style name="Theme.Base" parent="Theme.Material3.DayNight">
+    <style name="Theme.Base" parent="Base.Theme.Kanata.Material">
         <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:statusBarColor">@color/status</item>
 
-        <item name="colorPrimary">@color/pink_500</item>
         <item name="colorPrimaryVariant">@color/pink_700</item>
-        <item name="colorOnPrimary">@color/bg_white</item>
-        <item name="colorSecondary">@color/violet_400</item>
-        <item name="colorSecondaryVariant">@color/violet_700</item>
         <item name="colorOnSecondary">@color/bg_black</item>
         <item name="colorSecondaryContainer">?attr/colorSecondary</item>
         <item name="colorOnSecondaryContainer">?attr/colorOnSecondary</item>
@@ -16,7 +12,13 @@
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
         <item name="android:windowContentTransitions">true</item>
-        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:windowBackground">?attr/kanataBackground</item>
+        <item name="android:colorBackground">?attr/kanataBackground</item>
+        <item name="colorSurface">?attr/kanataSurface</item>
+        <item name="colorSurfaceContainer">?attr/kanataSurface</item>
+        <item name="colorSurfaceContainerHigh">?attr/kanataSurfaceRaised</item>
+        <item name="colorSurfaceContainerHighest">?attr/kanataSurfaceRaised</item>
+        <item name="colorSurfaceContainerLow">?attr/kanataSurface</item>
         <item name="android:fontFamily">@font/poppins</item>
         <item name="android:textColor">@color/bg_black</item>
         <item name="shapeAppearanceLargeComponent">@style/ShapeAppearanceOverlay.Demo</item>
@@ -24,14 +26,31 @@
         <item name="android:spotShadowAlpha">0.08</item>
         <item name="snackbarStyle">@style/MySnackbar</item>
         <item name="snackbarButtonStyle">@style/Widget.MaterialComponents.Button.TextButton.Snackbar</item>
-        <item name="snackbarTextViewStyle">@string/MySnackBarText</item>
+        <item name="snackbarTextViewStyle">@style/Widget.Kanata.Snackbar.TextView</item>
         <item name="popupMenuStyle">@style/MyPopup</item>
+
+        <!-- Type scale (values/type.xml): Material components read their text from these slots -->
+        <item name="textAppearanceDisplaySmall">@style/TextAppearance.Kanata.Display</item>
+        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.Kanata.Headline</item>
+        <item name="textAppearanceTitleLarge">@style/TextAppearance.Kanata.Title</item>
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.Kanata.Subtitle</item>
+        <item name="textAppearanceBodyLarge">@style/TextAppearance.Kanata.Body</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.Kanata.Body</item>
+        <item name="textAppearanceBodySmall">@style/TextAppearance.Kanata.Caption</item>
+        <item name="textAppearanceLabelLarge">@style/TextAppearance.Kanata.Label</item>
 
         <!-- Liquid glass -->
         <item name="glassCardStyle">@style/Widget.Kanata.Glass.Card</item>
         <item name="glassButtonStyle">@style/Widget.Kanata.Glass.Button</item>
         <item name="chipStyle">@style/Widget.Kanata.Glass.Chip</item>
         <item name="bottomSheetDialogTheme">@style/ThemeOverlay.Kanata.Glass.BottomSheetDialog</item>
+        <item name="materialButtonStyle">@style/Widget.Kanata.Button</item>
+        <item name="materialButtonOutlinedStyle">@style/Widget.Kanata.Glass.Button</item>
+        <item name="materialSwitchStyle">@style/Widget.Kanata.Switch</item>
+        <item name="sliderStyle">@style/Widget.Kanata.Slider</item>
+        <item name="circularProgressIndicatorStyle">@style/Widget.Kanata.CircularProgress</item>
+        <item name="linearProgressIndicatorStyle">@style/Widget.Kanata.LinearProgress</item>
+        <item name="textInputStyle">@style/Widget.Kanata.Glass.TextField</item>
         <item name="android:windowAnimationStyle">@style/Animation.Kanata.Screen</item>
         <item name="android:windowSplashScreenAnimationDuration" tools:targetApi="s">1000</item>
         <item name="android:windowSplashScreenAnimatedIcon" tools:targetApi="s">@drawable/anim_splash</item>
@@ -54,7 +73,9 @@
         <item name="android:navigationBarColor">@color/nav_bg</item>
     </style>
 
-    <style name="Base.DialogTheme" parent="Theme.Kanata">
+    <!-- No parent: a dialog's theme is laid over a copy of its activity's theme, so it keeps the activity's
+         atmosphere and accent. Inheriting Theme.Kanata here would reset both to the defaults -->
+    <style name="Base.DialogTheme" parent="">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="windowActionBar">false</item>
@@ -69,7 +90,7 @@
     <style name="DialogTheme" parent="Base.DialogTheme" />
 
     <!--TV Themes-->
-    <style name="Theme.KanataTV" parent="Theme.Leanback">
+    <style name="Theme.KanataTV" parent="Base.Theme.Kanata.Leanback">
         <item name="android:statusBarColor">@color/status</item>
         <item name="colorPrimary">@color/pink_200</item>
         <item name="colorPrimaryVariant">@color/pink_700</item>
@@ -84,7 +105,7 @@
         <item name="android:textColor">@color/bg_white</item>
     </style>
 
-    <style name="TVDialogTheme" parent="Theme.Leanback">
+    <style name="TVDialogTheme" parent="Base.Theme.Kanata.Leanback">
         <item name="colorPrimary">@color/pink_200</item>
         <item name="colorPrimaryVariant">@color/pink_700</item>
         <item name="colorOnPrimary">@color/bg_black</item>

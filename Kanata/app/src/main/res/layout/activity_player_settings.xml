@@ -23,7 +23,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="16dp"
                 android:layout_marginTop="32dp"
-                app:cardBackgroundColor="@color/nav_bg_inv"
+                app:cardBackgroundColor="?attr/kanataBackgroundClear"
                 app:cardCornerRadius="16dp"
                 app:cardElevation="0dp">
 
@@ -31,7 +31,7 @@
                     android:id="@+id/playerSettingsBack"
                     android:layout_width="64dp"
                     android:layout_height="64dp"
-                    android:background="@color/nav_bg_inv"
+                    android:background="?attr/kanataBackgroundClear"
                     android:padding="16dp"
                     app:srcCompat="@drawable/ic_round_arrow_back_ios_new_24"
                     app:tint="@color/bg_opp"
@@ -94,7 +94,7 @@
                 android:paddingEnd="32dp"
                 android:text="@string/video" />
 
-            <com.google.android.material.switchmaterial.SwitchMaterial
+            <com.google.android.material.materialswitch.MaterialSwitch
                 android:id="@+id/playerSettingsVideoInfo"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -112,17 +112,16 @@
                 android:textAlignment="viewStart"
                 android:textColor="@color/bg_opp"
                 app:cornerRadius="0dp"
-                app:showText="false"
-                app:thumbTint="@color/button_switch_track">
+                app:showText="false">
 
-            </com.google.android.material.switchmaterial.SwitchMaterial>
+            </com.google.android.material.materialswitch.MaterialSwitch>
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="-8dp"
                 android:layout_marginBottom="8dp"
-                android:alpha="0.58"
+                android:textColor="@color/text_secondary"
                 android:fontFamily="@font/poppins_family"
                 android:paddingStart="32dp"
                 android:paddingEnd="32dp"
@@ -215,7 +214,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="8dp"
-                android:alpha="0.58"
+                android:textColor="@color/text_secondary"
                 android:fontFamily="@font/poppins_family"
                 android:paddingStart="32dp"
                 android:paddingEnd="32dp"
@@ -243,7 +242,7 @@
                 app:iconPadding="16dp"
                 app:iconSize="24dp" />
 
-            <com.google.android.material.switchmaterial.SwitchMaterial
+            <com.google.android.material.materialswitch.MaterialSwitch
                 android:id="@+id/playerSettingsCursedSpeeds"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -261,8 +260,7 @@
                 android:textAlignment="viewStart"
                 android:textColor="@color/bg_opp"
                 app:cornerRadius="0dp"
-                app:showText="false"
-                app:thumbTint="@color/button_switch_track" />
+                app:showText="false"/>
 
             <Button
                 android:id="@+id/playerResizeMode"
@@ -307,7 +305,7 @@
                 android:paddingEnd="32dp"
                 android:text="@string/subtitles" />
 
-            <com.google.android.material.switchmaterial.SwitchMaterial
+            <com.google.android.material.materialswitch.MaterialSwitch
                 android:id="@+id/subSwitch"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -325,8 +323,7 @@
                 android:textAlignment="viewStart"
                 android:textColor="@color/bg_opp"
                 app:cornerRadius="0dp"
-                app:showText="false"
-                app:thumbTint="@color/button_switch_track" />
+                app:showText="false"/>
 
             <Button
                 android:id="@+id/videoSubColorPrimary"
@@ -433,7 +430,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="-8dp"
                 android:layout_marginBottom="8dp"
-                android:alpha="0.58"
+                android:textColor="@color/text_secondary"
                 android:fontFamily="@font/poppins_family"
                 android:paddingStart="32dp"
                 android:paddingEnd="32dp"
@@ -488,7 +485,7 @@
                     android:layout_height="48dp"
                     android:layout_gravity="center"
                     android:layout_margin="8dp"
-                    app:cardBackgroundColor="@color/nav_bg_inv"
+                    app:cardBackgroundColor="?attr/kanataBackgroundClear"
                     app:cardCornerRadius="16dp"
                     app:rippleColor="#54FFFFFF">
 
@@ -528,7 +525,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="-8dp"
                 android:layout_marginBottom="8dp"
-                android:alpha="0.58"
+                android:textColor="@color/text_secondary"
                 android:fontFamily="@font/poppins_family"
                 android:paddingStart="32dp"
                 android:paddingEnd="32dp"
@@ -558,7 +555,7 @@
                     app:drawableEndCompat="@drawable/ic_round_arrow_drop_down_24"
                     tools:ignore="TextContrastCheck" />
 
-                <com.google.android.material.switchmaterial.SwitchMaterial
+                <com.google.android.material.materialswitch.MaterialSwitch
                     android:id="@+id/playerSettingsTimeStamps"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -576,10 +573,9 @@
                     android:textColor="@color/bg_opp"
                     app:cornerRadius="0dp"
                     app:drawableTint="?attr/colorPrimary"
-                    app:showText="false"
-                    app:thumbTint="@color/button_switch_track" />
+                    app:showText="false"/>
 
-                <com.google.android.material.switchmaterial.SwitchMaterial
+                <com.google.android.material.materialswitch.MaterialSwitch
                     android:id="@+id/playerSettingsTimeStampsProxy"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -597,8 +593,7 @@
                     android:textColor="@color/bg_opp"
                     app:cornerRadius="0dp"
                     app:drawableTint="?attr/colorPrimary"
-                    app:showText="false"
-                    app:thumbTint="@color/button_switch_track" />
+                    app:showText="false"/>
 
                 <TextView
                     android:id="@+id/textView"
@@ -613,7 +608,7 @@
                     android:text="@string/timestamp_proxy_desc"
                     android:textSize="14sp" />
 
-                <com.google.android.material.switchmaterial.SwitchMaterial
+                <com.google.android.material.materialswitch.MaterialSwitch
                     android:id="@+id/playerSettingsShowTimeStamp"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -631,10 +626,9 @@
                     android:textColor="@color/bg_opp"
                     app:cornerRadius="0dp"
                     app:drawableTint="?attr/colorPrimary"
-                    app:showText="false"
-                    app:thumbTint="@color/button_switch_track">
+                    app:showText="false">
 
-                </com.google.android.material.switchmaterial.SwitchMaterial>
+                </com.google.android.material.materialswitch.MaterialSwitch>
 
             </app.kanata.others.Xpandable>
 
@@ -659,7 +653,7 @@
                 android:paddingEnd="32dp"
                 android:text="@string/auto" />
 
-            <com.google.android.material.switchmaterial.SwitchMaterial
+            <com.google.android.material.materialswitch.MaterialSwitch
                 android:id="@+id/playerSettingsAutoSkipOpEd"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -677,22 +671,21 @@
                 android:textAlignment="viewStart"
                 android:textColor="@color/bg_opp"
                 app:cornerRadius="0dp"
-                app:showText="false"
-                app:thumbTint="@color/button_switch_track"/>
+                app:showText="false"/>
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="-8dp"
                 android:layout_marginBottom="8dp"
-                android:alpha="0.58"
+                android:textColor="@color/text_secondary"
                 android:fontFamily="@font/poppins_family"
                 android:paddingStart="32dp"
                 android:paddingEnd="32dp"
                 android:text="@string/requires_time_stamps_to_be_enabled"
                 android:textSize="14sp" />
 
-            <com.google.android.material.switchmaterial.SwitchMaterial
+            <com.google.android.material.materialswitch.MaterialSwitch
                 android:id="@+id/playerSettingsAutoPlay"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -710,24 +703,23 @@
                 android:textAlignment="viewStart"
                 android:textColor="@color/bg_opp"
                 app:cornerRadius="0dp"
-                app:showText="false"
-                app:thumbTint="@color/button_switch_track">
+                app:showText="false">
 
-            </com.google.android.material.switchmaterial.SwitchMaterial>
+            </com.google.android.material.materialswitch.MaterialSwitch>
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="-8dp"
                 android:layout_marginBottom="8dp"
-                android:alpha="0.58"
+                android:textColor="@color/text_secondary"
                 android:fontFamily="@font/poppins_family"
                 android:paddingStart="32dp"
                 android:paddingEnd="32dp"
                 android:text="@string/auto_play_next_episode_info"
                 android:textSize="14sp" />
 
-            <com.google.android.material.switchmaterial.SwitchMaterial
+            <com.google.android.material.materialswitch.MaterialSwitch
                 android:id="@+id/playerSettingsAutoSkip"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -745,17 +737,16 @@
                 android:textAlignment="viewStart"
                 android:textColor="@color/bg_opp"
                 app:cornerRadius="0dp"
-                app:showText="false"
-                app:thumbTint="@color/button_switch_track">
+                app:showText="false">
 
-            </com.google.android.material.switchmaterial.SwitchMaterial>
+            </com.google.android.material.materialswitch.MaterialSwitch>
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="-8dp"
                 android:layout_marginBottom="8dp"
-                android:alpha="0.58"
+                android:textColor="@color/text_secondary"
                 android:fontFamily="@font/poppins_family"
                 android:paddingStart="32dp"
                 android:paddingEnd="32dp"
@@ -785,7 +776,7 @@
                 android:paddingEnd="32dp"
                 android:text="@string/update_progress" />
 
-            <com.google.android.material.switchmaterial.SwitchMaterial
+            <com.google.android.material.materialswitch.MaterialSwitch
                 android:id="@+id/playerSettingsAskUpdateProgress"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -803,24 +794,23 @@
                 android:textAlignment="viewStart"
                 android:textColor="@color/bg_opp"
                 app:cornerRadius="0dp"
-                app:showText="false"
-                app:thumbTint="@color/button_switch_track">
+                app:showText="false">
 
-            </com.google.android.material.switchmaterial.SwitchMaterial>
+            </com.google.android.material.materialswitch.MaterialSwitch>
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="-8dp"
                 android:layout_marginBottom="8dp"
-                android:alpha="0.58"
+                android:textColor="@color/text_secondary"
                 android:fontFamily="@font/poppins_family"
                 android:paddingStart="32dp"
                 android:paddingEnd="32dp"
                 android:text="@string/ask_update_progress_info_ep"
                 android:textSize="14sp" />
 
-            <com.google.android.material.switchmaterial.SwitchMaterial
+            <com.google.android.material.materialswitch.MaterialSwitch
                 android:id="@+id/playerSettingsAskUpdateHentai"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -838,10 +828,9 @@
                 android:textAlignment="viewStart"
                 android:textColor="@color/bg_opp"
                 app:cornerRadius="0dp"
-                app:showText="false"
-                app:thumbTint="@color/button_switch_track">
+                app:showText="false">
 
-            </com.google.android.material.switchmaterial.SwitchMaterial>
+            </com.google.android.material.materialswitch.MaterialSwitch>
 
             <TextView
                 android:layout_width="match_parent"
@@ -876,7 +865,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="8dp"
-                android:alpha="0.58"
+                android:textColor="@color/text_secondary"
                 android:fontFamily="@font/poppins_family"
                 android:paddingStart="32dp"
                 android:paddingEnd="32dp"
@@ -906,7 +895,7 @@
                 android:paddingEnd="32dp"
                 android:text="@string/behaviour" />
 
-            <com.google.android.material.switchmaterial.SwitchMaterial
+            <com.google.android.material.materialswitch.MaterialSwitch
                 android:id="@+id/playerSettingsAlwaysContinue"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -924,12 +913,11 @@
                 android:textAlignment="viewStart"
                 android:textColor="@color/bg_opp"
                 app:cornerRadius="0dp"
-                app:showText="false"
-                app:thumbTint="@color/button_switch_track">
+                app:showText="false">
 
-            </com.google.android.material.switchmaterial.SwitchMaterial>
+            </com.google.android.material.materialswitch.MaterialSwitch>
 
-            <com.google.android.material.switchmaterial.SwitchMaterial
+            <com.google.android.material.materialswitch.MaterialSwitch
                 android:id="@+id/playerSettingsPauseVideo"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -946,12 +934,11 @@
                 android:textAlignment="viewStart"
                 android:textColor="@color/bg_opp"
                 app:cornerRadius="0dp"
-                app:showText="false"
-                app:thumbTint="@color/button_switch_track">
+                app:showText="false">
 
-            </com.google.android.material.switchmaterial.SwitchMaterial>
+            </com.google.android.material.materialswitch.MaterialSwitch>
 
-            <com.google.android.material.switchmaterial.SwitchMaterial
+            <com.google.android.material.materialswitch.MaterialSwitch
                 android:id="@+id/playerSettingsVerticalGestures"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -968,12 +955,11 @@
                 android:textAlignment="viewStart"
                 android:textColor="@color/bg_opp"
                 app:cornerRadius="0dp"
-                app:showText="false"
-                app:thumbTint="@color/button_switch_track">
+                app:showText="false">
 
-            </com.google.android.material.switchmaterial.SwitchMaterial>
+            </com.google.android.material.materialswitch.MaterialSwitch>
 
-            <com.google.android.material.switchmaterial.SwitchMaterial
+            <com.google.android.material.materialswitch.MaterialSwitch
                 android:id="@+id/playerSettingsDoubleTap"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -991,17 +977,16 @@
                 android:textAlignment="viewStart"
                 android:textColor="@color/bg_opp"
                 app:cornerRadius="0dp"
-                app:showText="false"
-                app:thumbTint="@color/button_switch_track">
+                app:showText="false">
 
-            </com.google.android.material.switchmaterial.SwitchMaterial>
+            </com.google.android.material.materialswitch.MaterialSwitch>
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="-8dp"
                 android:layout_marginBottom="8dp"
-                android:alpha="0.58"
+                android:textColor="@color/text_secondary"
                 android:fontFamily="@font/poppins_family"
                 android:paddingStart="32dp"
                 android:paddingEnd="32dp"
@@ -1041,7 +1026,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="8dp"
-                android:alpha="0.58"
+                android:textColor="@color/text_secondary"
                 android:fontFamily="@font/poppins_family"
                 android:paddingStart="32dp"
                 android:paddingEnd="32dp"
@@ -1075,7 +1060,7 @@
                     android:layout_height="48dp"
                     android:layout_gravity="center"
                     android:layout_margin="8dp"
-                    app:cardBackgroundColor="@color/nav_bg_inv"
+                    app:cardBackgroundColor="?attr/kanataBackgroundClear"
                     app:cardCornerRadius="16dp"
                     app:rippleColor="#54FFFFFF">
 
@@ -1134,7 +1119,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="-8dp"
                 android:layout_marginBottom="8dp"
-                android:alpha="0.58"
+                android:textColor="@color/text_secondary"
                 android:fontFamily="@font/poppins_family"
                 android:paddingStart="32dp"
                 android:paddingEnd="32dp"
@@ -1156,7 +1141,7 @@
                 android:textColor="?attr/colorSecondary"
                 tools:ignore="TextContrastCheck" />
 
-            <com.google.android.material.switchmaterial.SwitchMaterial
+            <com.google.android.material.materialswitch.MaterialSwitch
                 android:id="@+id/playerSettingsPiP"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -1173,12 +1158,11 @@
                 android:textAlignment="viewStart"
                 android:textColor="@color/bg_opp"
                 app:cornerRadius="0dp"
-                app:showText="false"
-                app:thumbTint="@color/button_switch_track">
+                app:showText="false">
 
-            </com.google.android.material.switchmaterial.SwitchMaterial>
+            </com.google.android.material.materialswitch.MaterialSwitch>
 
-            <com.google.android.material.switchmaterial.SwitchMaterial
+            <com.google.android.material.materialswitch.MaterialSwitch
                 android:id="@+id/playerSettingsAutoPiP"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -1195,11 +1179,10 @@
                 android:textAlignment="viewStart"
                 android:textColor="@color/bg_opp"
                 app:cornerRadius="0dp"
-                app:showText="false"
-                app:thumbTint="@color/button_switch_track" />
+                app:showText="false"/>
 
 
-            <com.google.android.material.switchmaterial.SwitchMaterial
+            <com.google.android.material.materialswitch.MaterialSwitch
                 android:id="@+id/playerSettingsCast"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -1217,17 +1200,16 @@
                 android:textAlignment="viewStart"
                 android:textColor="@color/bg_opp"
                 app:cornerRadius="0dp"
-                app:showText="false"
-                app:thumbTint="@color/button_switch_track">
+                app:showText="false">
 
-            </com.google.android.material.switchmaterial.SwitchMaterial>
+            </com.google.android.material.materialswitch.MaterialSwitch>
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="-8dp"
                 android:layout_marginBottom="8dp"
-                android:alpha="0.58"
+                android:textColor="@color/text_secondary"
                 android:fontFamily="@font/poppins_family"
                 android:paddingStart="32dp"
                 android:paddingEnd="32dp"

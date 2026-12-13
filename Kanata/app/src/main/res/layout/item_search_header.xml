@@ -1,173 +1,224 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Search: a glass field with back and filter, quick switches, then recent searches and genres while the
+     field is empty, and the results header -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginStart="-16dp"
-    android:layout_marginEnd="-16dp"
+    android:clipChildren="false"
     android:clipToPadding="false"
     android:orientation="vertical"
-    android:padding="8dp">
-
-
-    <com.google.android.material.textfield.TextInputLayout
-        android:id="@+id/searchBar"
-        style="@style/Widget.Kanata.Glass.TextInputLayout"
-        android:layout_width="match_parent"
-        android:layout_height="56dp"
-        android:layout_margin="16dp"
-        android:hint="@string/anime"
-        android:transitionName="@string/search"
-        app:boxBackgroundColor="@color/bg"
-        app:boxBackgroundMode="outline"
-        app:boxCornerRadiusBottomEnd="28dp"
-        app:boxCornerRadiusBottomStart="28dp"
-        app:boxCornerRadiusTopEnd="28dp"
-        app:boxCornerRadiusTopStart="28dp"
-        app:endIconDrawable="@drawable/ic_round_search_24"
-        app:hintAnimationEnabled="true">
-
-        <AutoCompleteTextView
-            android:id="@+id/searchBarText"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:fontFamily="@font/poppins_bold"
-            android:imeOptions="actionSearch"
-            android:inputType="textPersonName"
-            android:selectAllOnFocus="true"
-            android:padding="8dp"
-            android:textColor="?android:attr/textColorSecondary"
-            android:textSize="14sp"
-            tools:ignore="LabelFor,TextContrastCheck" />
-    </com.google.android.material.textfield.TextInputLayout>
+    android:paddingStart="@dimen/space_xs"
+    android:paddingTop="@dimen/space_md"
+    android:paddingEnd="@dimen/space_xs">
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_marginTop="-16dp"
-        android:layout_marginBottom="-4dp"
+        android:layout_height="wrap_content"
+        android:clipChildren="false"
+        android:gravity="center_vertical"
         android:orientation="horizontal">
 
-        <CheckBox
-            android:id="@+id/searchList"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="12dp"
-            android:layout_marginEnd="12dp"
-            android:layout_weight="1"
-            android:layoutDirection="inherit"
-            android:text="@string/list_only"
-            android:visibility="visible"
-            tools:ignore="TextContrastCheck,TouchTargetSizeCheck" />
+        <ImageButton
+            android:id="@+id/searchBack"
+            style="@style/Kanata.BackButton"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:contentDescription="@string/back" />
 
-        <CheckBox
-            android:id="@+id/searchAdultCheck"
+        <LinearLayout
+            android:id="@+id/searchBar"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="12dp"
-            android:layout_marginEnd="12dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="@dimen/space_sm"
             android:layout_weight="1"
-            android:layoutDirection="rtl"
-            android:text="@string/adult"
-            android:textAlignment="textEnd"
-            android:visibility="visible"
-            tools:ignore="TextContrastCheck,TouchTargetSizeCheck" />
+            android:background="@drawable/bg_glass_pill"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="@dimen/space_lg"
+            android:paddingEnd="@dimen/space_xs"
+            android:transitionName="@string/search">
+
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:importantForAccessibility="no"
+                app:srcCompat="@drawable/ic_round_search_24"
+                app:tint="@color/text_secondary" />
+
+            <EditText
+                android:id="@+id/searchBarText"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="@dimen/space_sm"
+                android:layout_weight="1"
+                android:background="@null"
+                android:imeOptions="actionSearch"
+                android:importantForAutofill="no"
+                android:inputType="textPersonName"
+                android:selectAllOnFocus="true"
+                android:singleLine="true"
+                android:textColor="@color/bg_opp"
+                android:textColorHint="@color/text_secondary"
+                android:textSize="15sp"
+                tools:hint="@string/search_anime" />
+
+            <ImageButton
+                android:id="@+id/searchFilter"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/filter"
+                app:srcCompat="@drawable/ic_round_filter_alt_24"
+                app:tint="?attr/colorPrimary" />
+        </LinearLayout>
     </LinearLayout>
 
-    <LinearLayout
+    <HorizontalScrollView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:baselineAligned="false"
+        android:layout_marginTop="@dimen/space_md"
         android:clipToPadding="false"
-        android:orientation="horizontal"
-        android:paddingStart="16dp"
-        android:paddingEnd="16dp">
+        android:scrollbars="none">
 
-        <app.kanata.FadingEdgeRecyclerView
-            android:id="@+id/searchChipRecycler"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_marginStart="-16dp"
-            android:layout_marginEnd="8dp"
-            android:layout_weight="1"
-            android:clipToPadding="false"
-            android:fadeScrollbars="true"
-            android:fadingEdge="horizontal"
-            android:requiresFadingEdge="horizontal"
-            android:orientation="horizontal"
-            android:paddingStart="16dp"
-            android:paddingTop="4dp"
-            android:paddingEnd="8dp"
-            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-            app:spanCount="6"
-            tools:listitem="@layout/item_chip" />
-
-        <app.kanata.glass.GlassCard
-            android:id="@+id/searchFilter"
+        <LinearLayout
             android:layout_width="wrap_content"
-            android:layout_height="48dp"
-            android:layout_gravity="center"
-            android:padding="8dp"
-            app:cardCornerRadius="@dimen/glass_radius_small"
-            app:contentPadding="4dp"
-            app:contentPaddingLeft="8dp"
-            app:contentPaddingRight="8dp"
-            tools:ignore="ContentDescription,TextContrastCheck">
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
-            <TextView
+            <com.google.android.material.chip.Chip
+                android:id="@+id/searchList"
+                style="@style/Widget.Kanata.Glass.Chip.Filter"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:drawablePadding="4dp"
-                android:fontFamily="@font/poppins_bold"
-                android:text="@string/filter"
-                android:textColor="?attr/colorPrimary"
-                app:drawableStartCompat="@drawable/ic_round_filter_alt_24"
-                app:drawableTint="?attr/colorPrimary" />
-        </app.kanata.glass.GlassCard>
+                android:layout_marginEnd="@dimen/space_sm"
+                android:text="@string/list_only" />
 
+            <com.google.android.material.chip.Chip
+                android:id="@+id/searchAdultCheck"
+                style="@style/Widget.Kanata.Glass.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/space_sm"
+                android:text="@string/adult" />
+
+            <!-- The filters in effect; tapping one removes it -->
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/searchChipRecycler"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:nestedScrollingEnabled="false"
+                tools:listitem="@layout/item_chip" />
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <LinearLayout
+        android:id="@+id/searchRecentContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_xl"
+        android:orientation="vertical"
+        android:visibility="gone"
+        tools:visibility="visible">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                style="@style/Kanata.Text.Overline"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/recent_searches"
+                android:textColor="@color/text_secondary" />
+
+            <TextView
+                android:id="@+id/searchRecentClear"
+                style="@style/Kanata.Text.Caption"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:minHeight="32dp"
+                android:gravity="center_vertical"
+                android:paddingStart="@dimen/space_md"
+                android:paddingEnd="@dimen/space_xs"
+                android:text="@string/clear"
+                android:textColor="?attr/colorPrimary" />
+        </LinearLayout>
+
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/searchRecent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_xs"
+            app:chipSpacingVertical="0dp" />
     </LinearLayout>
 
+    <LinearLayout
+        android:id="@+id/searchSuggestionContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_xl"
+        android:orientation="vertical"
+        android:visibility="gone"
+        tools:visibility="visible">
+
+        <TextView
+            style="@style/Kanata.Text.Overline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/search_suggestions"
+            android:textColor="@color/text_secondary" />
+
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/searchSuggestions"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_xs"
+            app:chipSpacingVertical="0dp" />
+    </LinearLayout>
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="16dp"
-        android:layout_marginTop="16dp"
-        android:layout_marginEnd="16dp"
+        android:layout_marginTop="@dimen/space_xl"
+        android:layout_marginBottom="@dimen/space_sm"
         android:gravity="center_vertical"
         android:orientation="horizontal">
 
         <TextView
+            style="@style/Kanata.Text.Section"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:fontFamily="@font/poppins_bold"
             android:text="@string/search_results"
-            android:textSize="16sp" />
+            android:textColor="@color/bg_opp" />
 
         <ImageView
             android:id="@+id/searchResultList"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_width="@dimen/touch_target"
+            android:layout_height="@dimen/touch_target"
             android:alpha="0.33"
-            android:padding="8dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/view_list"
+            android:scaleType="center"
             app:srcCompat="@drawable/ic_round_view_list_24"
-            app:tint="@color/bg_opp"
-            tools:ignore="ContentDescription,ImageContrastCheck" />
+            app:tint="@color/bg_opp" />
 
         <ImageView
             android:id="@+id/searchResultGrid"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_width="@dimen/touch_target"
+            android:layout_height="@dimen/touch_target"
             android:alpha="0.33"
-            android:padding="8dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/view_grid"
+            android:scaleType="center"
             app:srcCompat="@drawable/ic_round_grid_view_24"
-            app:tint="@color/bg_opp"
-            tools:ignore="ContentDescription,ImageContrastCheck" />
-
+            app:tint="@color/bg_opp" />
     </LinearLayout>
-
 </LinearLayout>
